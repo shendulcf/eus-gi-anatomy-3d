@@ -1,0 +1,12 @@
+/BTCV-0001/atlas.html
+*.blend
+*.blend[0-9]*
+*.glb
+*.nii
+*.nii.gz
+*.nrrd
+*.nhdr
+*.npz
+*.zip
+__pycache__/
+.DS_Store

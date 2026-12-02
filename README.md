@@ -1,1 +1,23 @@
-# eus-gi-anatomy-3d
+# EUS 胃肠与上腹部 3D 解剖图谱
+
+仓库提供可独立运行的标准解剖对照页，以及 BTCV 0001 病例图谱的网页模板和重建脚本。
+
+## 浏览标准解剖
+
+下载或克隆仓库后，用 Chrome 或 Edge 打开根目录的 `index.html`。在图中拖动可旋转，亦可按系统显隐或聚焦单个结构。页面包含 19 个参考网格，涵盖胃、十二指肠、胰胆和主要血管。
+
+参考网格来自 BodyParts3D 4.0，© The Database Center for Life Science，依据 CC BY 4.0 分发。上游 human-atlas 简化并打包网格，本项目选取上腹部结构、转换为毫米、坐标保留 0.01 mm，并添加中文名称和配色。FMA 与 FJ 标识保留在 `reference.js`。图层组织参考 BodyVista。[上游署名](https://github.com/ashemag/human-atlas/blob/1c38bf35c254a891200d3cedecfd57abebe83d8d/public/ATTRIBUTION.md) · [BodyParts3D 许可](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [BodyVista](https://github.com/FreedomIntelligence/BodyVista)
+
+## 本地生成病例图谱
+
+病例模板用到 BTCV 0001 原始 CT、标签和对应 Blender 工程。请从 [BTCV 原项目](https://www.synapse.org/Synapse:syn3193805/wiki/217753) 按其访问条款取得原始影像和分割，并准备已取得的病例工程。输入校验值和站点坐标见 [几何清单](BTCV-0001/geometry.json)。病例影像及其模型、截图和 Slicer 复核包存放在原病例工作区。
+
+进入 `BTCV-0001/`，将对应的 Blender 工程放在此目录，执行：
+
+```sh
+cp atlas.template.html atlas.html
+python rebuild_mpr.py img0001.nii.gz label0001.nii.gz
+blender -b BTCV-0001.blend --python-exit-code 1 -P export_assets.py
+```
+
+命令填充病例切面、网格和镜路，并生成 GLB。打开 `atlas.html` 时保留上一级目录中的 `reference.js`。启用 Slicer 场景导出需要填充复核场景插槽。使用 `rebuild_gi.py` 可从匹配的原始标签重建胃和扫描范围内的食管表面。更多见 [病例使用说明](BTCV-0001/使用说明.txt)。

@@ -1,0 +1,533 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>上腹部扫查图谱 · BTCV 0001</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#193f3b;font:15px system-ui,"Noto Sans CJK SC",sans-serif}main{max-width:1640px;margin:auto;padding:32px clamp(15px,3vw,48px)}header{border-top:4px solid #205549;padding-top:19px;display:flex;align-items:center;justify-content:space-between}h1{font-size:clamp(26px,3vw,40px);font-weight:560;letter-spacing:.01em;margin:3px 0 8px}p{line-height:1.7;margin:6px 0}small,.code{font:12px ui-monospace,monospace;letter-spacing:.1em;color:#476d62}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:24px 0 14px}article{border:1px solid #c8cfc3;border-radius:8px;overflow:hidden;background:#fafbf6}article h2{font-size:18px;margin:0;padding:13px 15px;border-bottom:1px solid #c8cfc3}article p{font-size:13px;margin:0;padding:10px 15px;min-height:45px;border-top:1px solid #c8cfc3}canvas{display:block;width:100%;aspect-ratio:532/385}#scene{cursor:grab;touch-action:none}nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap;border-block:1px solid #bccac0;padding:13px 0}input{accent-color:#17695d}input[type=range]{width:min(230px,44vw)}button{background:#fffdf7;border:1px solid #aec0b3;color:#264d42;border-radius:4px;padding:7px 13px;cursor:pointer}output{min-width:36px;font-variant-numeric:tabular-nums}.chips{display:flex;gap:16px;flex-wrap:wrap;margin:13px 0 19px;font-size:14px}.chips i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px}.notes{border-left:3px solid #8da99a;padding:0 14px;margin:18px 0;font-size:14px;color:#45645a}footer{font-size:12px;color:#536d64;margin-top:14px}a{color:inherit}#status{font-size:13px}@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.grid article:last-child{grid-column:span 2;max-width:530px;width:100%;justify-self:center}}@media(max-width:600px){header{display:block}.grid{grid-template-columns:1fr}.grid article:last-child{grid-column:auto}.grid{margin-top:15px}main{padding-top:18px}}
+#structures{padding:14px 0;border-bottom:1px solid #c7d1c5}.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0}.row b{font-size:13px;min-width:90px;color:#526c60}.row button{display:flex;align-items:center;gap:6px;font-size:13px}.row button i{width:10px;height:10px;border-radius:50%}.row button[aria-pressed=true]{color:white;background:#245346}.chips{font-size:12px;margin:10px 0}.pick{margin:8px 0 2px;font-size:14px}@media(max-width:600px){.row b{flex-basis:100%}}.stations{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 8px}.stations button[aria-pressed=true]{background:#21594c;color:white}.layers{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.layers select{max-width:230px;padding:4px;color:inherit}#offset{width:min(120px,35vw)}#opacity{width:110px}.sample{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}.sample button{font-size:12px}#ct,#sector{cursor:crosshair}.review{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.review span{font-size:13px}#native{border-block:1px solid #bfcec2;margin:14px 0}#native summary{cursor:pointer;padding:12px 0;font-weight:600}.axgrid{display:grid;grid-template-columns:minmax(180px,350px) minmax(150px,420px);gap:22px;padding:0 0 16px;align-items:center}.axgrid canvas{aspect-ratio:1/1}.axgrid h3{font-size:17px}.axgrid p{font-size:14px}@media(max-width:620px){.axgrid{grid-template-columns:1fr}}.measure-tools{margin:16px 0}.measure-tools summary{cursor:pointer;font-weight:600}.measure-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:9px 0}.measure-controls input{width:5.3em;padding:5px;color:inherit}.measure-controls button[aria-pressed=true]{background:#21594c;color:white}#refAtlas{margin:16px 0;border-block:1px solid #bfcec2;padding:12px 0}#refAtlas summary{cursor:pointer;font-weight:650}.refgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:16px}.refgrid canvas{width:100%;height:auto;aspect-ratio:700/520;touch-action:none}.refgrid h3{margin:4px 0}.refgrid p{line-height:1.6}.refcontrols,#refGroups{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.refcredit{font-size:12px}.refgrid fieldset{border:0;padding:8px 0;margin:10px 0} .refgrid label{font-size:14px}@media(max-width:660px){.refgrid{grid-template-columns:1fr}} </style><main><header><div><small>EUS / CT　·　上腹部解剖图谱</small><h1>上腹部扫查图谱</h1></div><span class="code">BTCV　/　病例 0001</span></header><div class="stations" aria-label="虚拟观察位"><button id="st0" aria-pressed="true">胃体 · 胰体尾</button><button id="st1" aria-pressed="false">十二指肠降部 · 胰头</button><button id="st2" aria-pressed="false">经胃 · 腹腔干</button><button id="st3" aria-pressed="false">十二指肠球部 · 胆道</button></div><p id="stationNote">从胃体观察胰腺及胰后静脉，调整转角或轴向位移可对照同一位置的 CT。</p>
+<section class="grid"><article><h2>CT 斜切面</h2><canvas id="ct" width="532" height="385" aria-label="原始CT的斜切面重建"></canvas><p>白点为虚拟探头，虚线为扫描范围。</p></article><article><h2>三维探头位置</h2><canvas id="scene" width="650" height="470" aria-label="三维模型及扫描平面"></canvas><p>拖动旋转，滚轮缩放。绿色扇面与两侧切面同步。</p></article><article><h2>同平面解剖剖面</h2><canvas id="sector" width="532" height="385" aria-label="同病例原始分割标签的扇形剖面"></canvas><p>扇顶为探头，深度线间隔 10 mm。</p></article></section>
+<nav><label for="ang">相对转角</label><input id="ang" type="range" min="-20" max="20" value="0" step=".5"><output id="val">0°</output><label for="offset">轴向位移</label><input id="offset" type="range" min="-5" max="5" value="0" step=".5"><output id="mm">0 mm</output><label><input id="marks" type="checkbox" checked> 定位标记</label><label><input id="contour" type="checkbox"> CT 轮廓</label><label><input type="checkbox" id="routes"> 镜路示意</label><button id="reset">复位</button></nav>
+<section id="structures" aria-label="选择三维结构"><div class="row"><strong>结构聚焦</strong><button id="all" aria-pressed="true">显示全貌</button></div><div class="row"><b>毗邻图层</b><button id="periGastric">胃后壁与脾血管</button><button id="periD2">胰头与胆管</button><button id="periReset">恢复全部图层</button></div><div id="rows"></div><div class="layers"><label for="layer">三维图层</label><select id="layer"></select><label for="opacity">可见度</label><input id="opacity" type="range" min="0" max="100"><output id="alpha"></output><button id="auto">恢复默认</button></div><p class="pick" id="detail" aria-live="polite"></p></section><div class="chips" id="chips"></div><div id="status" aria-live="polite"></div><details class="measure-tools" open><summary>调窗与测量</summary><div class="measure-controls"><label>CT 窗位 <input type="number" id="center" min="-1024" max="2000" value="60"> HU</label><label>窗宽 <input type="number" id="width" min="1" max="4096" value="360"> HU</label><label>预设 <select id="windowPreset"><option value="60,360">标准软组织</option><option value="70,200">窄窗</option><option value="100,600">宽窗</option><option value="custom" disabled>自定义</option></select></label><button id="defaultWindow">默认窗</button><button id="caliper" aria-pressed="false">两点测距</button><button id="eraseRuler">清除量尺</button><output id="distance" aria-live="polite"></output><small style="font:12px sans-serif;letter-spacing:0">体素间距 0.668 × 0.668 × 3.0 mm</small></div></details><div class="sample"><span id="sample" aria-live="polite"></span><button id="clearPoint">清除取点</button></div><p class="notes">三个视图共用同一病例坐标。定位点取自当前中心线上各标签的内部，胃的标注包含胃腔和胃壁。脾静脉胰后段取自联合标签，分界未经医师确认。CT 轮廓沿用原始标签边界。选中教学示意结构时，其与扇面的交线仅叠加在右图。镜路为沿分割食管、胃及示意十二指肠构建的虚拟轨迹；探头及示意走行未经 EUS 医师校核。</p><details id="refAtlas"><summary>标准解剖对照 · BodyParts3D</summary>
+<div class="refgrid"><div><canvas width="700" height="520" aria-label="可旋转的上腹部标准解剖参考模型" id="refCanvas"></canvas>
+<div class="refcontrols"><label>旋转 <input type="range" id="refYaw" min="-180" max="180" value="20"></label><button id="refReset">复位视角</button></div></div>
+<div><h3>上腹部毗邻关系</h3><p>同一参考人体的胃、十二指肠、胰胆与血管。此视图采用独立坐标，病例取点和 CT 测距请使用上方三联图。</p>
+<label>观察结构 <select id="refFocus"><option value="">组合全貌</option></select></label><fieldset id="refGroups"><legend>显示系统</legend></fieldset>
+<p id="refInfo" aria-live="polite"></p><p class="refcredit">BodyParts3D © The Database Center for Life Science，CC BY 4.0。网格选自 human-atlas，保留 FMA 与 FJ 标识，坐标转换为毫米并取整至 0.01 mm。<a href="https://github.com/ashemag/human-atlas">项目</a> · <a href="https://creativecommons.org/licenses/by/4.0/">许可</a></p></div></div></details>
+<details id="native"><summary>原始 CT 横断层定位</summary><div class="axgrid"><canvas id="axial" width="384" height="384" aria-label="病例原始横断层缩略图及当前扫描扇面交线"></canvas><div><h3>回到原始层核对空间位置</h3><p id="sliceInfo" aria-live="polite"></p><p>黄圈投影探头或取点位置。横断层按最近的 K 索引显示，面内图像为固定显示窗的缩略图。HU 读数取自原始体数据。</p></div></div></details><div class="review"><button id="figure">导出当前三联图</button><button id="toSlicer" title="配合 BTCV-0001-Slicer 复核包使用">导出 Slicer 切面</button><button id="saveState">保存切面记录</button><button id="openState">打开切面记录</button><input id="stateFile" type="file" accept=".json,application/json" hidden><span id="reviewMsg" role="status"></span></div><footer>来源　Landman 等，MICCAI 2015 Beyond the Cranial Vault 腹部挑战 · <a href="https://www.synapse.org/Synapse:syn3193805">原始项目</a>　/　<a href="https://huggingface.co/datasets/Live12/btcv">病例数据镜像</a></footer></main>
+<script>
+const mesh=/*ASSETS_BEGIN*/[]/*ASSETS_END*/,stations=[{"name":"胃体","ijk":[329,250,114],"u":[1,0,0],"v":[0,1,0],"base":4,"title":"胃体 · 胰体尾","note":"从胃体观察胰腺与胰后静脉。","targets":[7,11,14],"p":[0.0,-0.0,0.0],"lo":[202,119,104],"size":[255,173,25]},{"name":"十二指肠降部","ijk":[195,288,95],"u":[0,0,1],"v":[1,0,0],"base":7,"title":"十二指肠降部 · 胰头","note":"虚拟探头位于示意降部，朝向胰头。","targets":[11,10,8],"p":[-89.5078125,-25.3828125,-57.0],"lo":[154,227,65],"size":[173,93,61]},{"name":"经胃腹腔干","ijk":[300,276,119],"u":[-0.5014459835649072,-0.6554725932593394,-0.5647190496631929],"v":[-0.7567664453974075,0.6486569531977778,-0.08092406433656488],"base":0,"title":"经胃 · 腹腔干","note":"从胃内以腹主动脉为标志，观察前壁的腹腔干起源。腹腔干轮廓来自教学模型。","targets":[7,8],"p":[-19.37109375,-17.3671875,15.0],"lo":[125,97,91],"size":[274,293,53]},{"name":"十二指肠球部","ijk":[232,335,101],"u":[-0.9822295289488352,-0.18377546041844917,0.03810160900718387],"v":[-0.13664785831268675,0.8394082724922185,0.5260428831285384],"base":0,"title":"十二指肠球部 · 胆道","note":"虚拟探头位于示意球部。以病例静脉标签为参照，观察肝外胆管的示意交线。","targets":[11,10,9],"p":[-64.79296875,-56.77734375,-39.0],"lo":[85,186,91],"size":[279,213,37]}],tileSet=/*TILES_BEGIN*/{"shape": [24, 24, 8], "groups": []}/*TILES_END*/,q=id=>document.getElementById(id),C=q('ct').getContext('2d'),S=q('sector').getContext('2d'),V=q('scene').getContext('2d'),W=532,H=385,O=[266,88],ppm=3.5;
+const palette=Object.fromEntries(mesh.map(m=>[m.k,m.c])),ids=[7,11,10],ns={7:1,11:2,14:3},rad=Math.PI/180;
+q('chips').innerHTML=[7,11,14,10,6,3,1,8].map(k=>'<span><i style="background:'+palette[k]+'"></i>'+''+mesh.find(m=>m.k===k).name+'</span>').join('');
+let yaw=.22,pitch=.48,zoom=1,pending=0,rev=0,cache=new Map();
+let selected=0;
+const descriptions={
+  5:'来自原始食管标签 5，显示扫描范围覆盖的食管。',13:'来自原始左肾上腺标签 13。',6:'来自本病例的原始肝脏分割（标签 6）。全貌中半透明显示，可透视其后的血管。',
+  20:'起自腹主动脉前壁，脾动脉从腹腔干分出后向患者左侧走行；同时显示肝总动脉和胃左动脉起始段。',
+  21:'位于幽门之后，是十二指肠上部的近端。',22:'沿胰头右侧下行，下方转入水平部。',
+  23:'自患者右侧向左横行，经过腹主动脉前方、肠系膜上血管后方。',
+  4:'胆囊形状来自本病例的原始标签 4。',9:'下腔静脉来自本病例的原始标签 9。',
+  14:'自标签 10 分出的胰后段，以脾侧连续区域显示；汇合部保留在联合标签中。',
+  15:'沿胰腺上缘向脾门走行的示意段。',16:'显示肠系膜上静脉向门静脉汇合部上行的近端示意段。',
+  17:'自腹主动脉前方向下延伸的肠系膜上动脉近端示意段。',
+  18:'肝外胆管示意，包括胆囊管、肝总管及胆总管。',19:'在病例胰腺分割内部构建的主胰管示意走行。'};
+for(const [title,keys] of [['病例分割',[5,6,9,4,13]],['联合标签分区',[14]],['血管与导管示意',[20,15,16,17,18,19]],['十二指肠示意',[21,22,23]]]){
+ const row=document.createElement('div');row.className='row';const b=document.createElement('b');b.textContent=title;row.append(b);
+ for(const k of keys){let m=mesh.find(m=>m.k===k);const btn=document.createElement('button');btn.id='pick'+k;btn.setAttribute('aria-pressed','false');btn.innerHTML='<i style="background:'+m.c+'"></i>'+m.name;btn.onclick=()=>choose(selected===k?0:k);row.append(btn)}q('rows').append(row)
+}
+function choose(k){selected=k;zoom=1;for(const btn of q('rows').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.id==='pick'+k));q('all').setAttribute('aria-pressed',String(!k));change()}
+q('all').onclick=()=>choose(0);
+function sectionFocus(i){
+ const m=mesh.find(m=>m.k===selected);if(!m){q('detail').textContent='选择结构可在三维视图中聚焦，并查看它与当前扇面的关系。';return}
+ const plane=pose();
+ const coords=m.v.map(v=>{const a=sub(v,plane.p);return [plane.u,plane.d,plane.n].map(axis=>a.reduce((v,n,j)=>v+n*axis[j],0))});let found=false;
+ S.save();fan(S);S.clip();S.beginPath();
+ for(const f of m.f){let pair=[];for(let j=0;j<3;j++){let a=coords[f[j]],b=coords[f[(j+1)%3]];
+ if((a[2]>0)===(b[2]>0))continue;let v=a[2]/(a[2]-b[2]);pair.push([a[0]+v*(b[0]-a[0]),a[1]+v*(b[1]-a[1])])}
+ if(pair.length!==2)continue;for(let p of [...pair,pair[0].map((n,j)=>(n+pair[1][j])/2)])if(p[1]>=0&&Math.abs(p[0])<=p[1]*Math.tan(55*rad)&&Math.hypot(...p)<=70)found=true;
+ S.moveTo(O[0]+ppm*pair[0][0],O[1]+ppm*pair[0][1]);S.lineTo(O[0]+ppm*pair[1][0],O[1]+ppm*pair[1][1])}
+ S.strokeStyle=m.source==='教学示意'?m.c:'#fff';S.lineWidth=2.5;S.stroke();S.restore();
+ q('detail').textContent=m.name+' · '+descriptions[selected]+' '+(found?'当前扇面与该模型相交。':'该模型位于当前扇面之外。')
+}
+let station=0,lastPlane=null,volumes=new Map(),opacity=new Map();
+const sourceOrigin=[329,250,114],signedSpacing=[.66796875,-.66796875,3];
+const anatomicalNames=Object.fromEntries(mesh.map(m=>[m.k,m.name]));
+function pose(){
+ const st=stations[station],u=st.u,v=st.v,n=cross(u,v);
+ const t=(st.base+Number(q('ang').value))*rad,offset=Number(q('offset').value);
+ const d=v.map((a,i)=>a*Math.cos(t)+n[i]*Math.sin(t));
+ const p=st.p.map((a,i)=>a+offset*u[i]);
+ return {p,u,d,n:cross(u,d),point:(x,y)=>p.map((v,i)=>v+x*u[i]+y*d[i])}
+}
+async function inflate(encoded){
+ const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return new Response(stream).arrayBuffer()
+}
+const tilePromises=new Map();
+function groupData(group){
+ if(!tilePromises.has(group.mask)){
+  const task=inflate(group.data).then(buffer=>{
+   const count=tileSet.shape.reduce((a,b)=>a*b,1),length=count*group.origins.length;
+   const hu=new Int16Array(buffer,0,length),mask=new Uint8Array(buffer,length*2,length);
+   for(let start=0;start<length;start+=count)for(let i=start+1;i<start+count;i++)hu[i]+=hu[i-1];
+   return {hu,mask}
+  }).catch(e=>{tilePromises.delete(group.mask);throw e});
+  tilePromises.set(group.mask,task)
+ }
+ return tilePromises.get(group.mask)
+}
+function volume(id){
+ if(volumes.has(id))return volumes.get(id);
+ const build=async()=>{
+  const st=stations[id],[nx,ny,nz]=st.size,[bx,by,bz]=tileSet.shape,count=bx*by*bz;
+  const ct=new Int16Array(nx*ny*nz).fill(-1000),mask=new Uint8Array(ct.length),lo=st.lo;
+  for(const group of tileSet.groups){
+   if(!(group.mask&(1<<id)))continue;
+   const data=await groupData(group);
+   group.origins.forEach(([x,y,z],index)=>{
+    x-=lo[0];y-=lo[1];z-=lo[2];
+    const start=Math.max(0,-x),end=Math.min(bx,nx-x);if(start>=end)return;
+    for(let k=Math.max(0,-z);k<Math.min(bz,nz-z);k++)for(let j=Math.max(0,-y);j<Math.min(by,ny-y);j++){
+     const src=index*count+bx*(j+k*by)+start,dst=x+start+nx*(y+j+ny*(z+k));
+     ct.set(data.hu.subarray(src,src+end-start),dst);mask.set(data.mask.subarray(src,src+end-start),dst)
+    }
+   })
+  }
+  return {ct,mask,size:st.size,lo}
+ };
+ const promise=build().catch(e=>{volumes.delete(id);throw e});volumes.set(id,promise);
+ if(volumes.size>2)volumes.delete(volumes.keys().next().value);
+ return promise
+}
+function samplePlane(vol,plane){
+ const [nx,ny,nz]=vol.size,slice=nx*ny,a=vol.ct,b=vol.mask;
+ const source=plane.p.map((v,i)=>sourceOrigin[i]+v/signedSpacing[i]-vol.lo[i]);
+ const u=plane.u.map((v,i)=>v/signedSpacing[i]),d=plane.d.map((v,i)=>v/signedSpacing[i]);
+ const levels=new Float32Array(W*H).fill(-1000),density=new Uint8ClampedArray(W*H),labels=new Uint8Array(W*H);
+ const inside=(x,y,z)=>x>=0&&y>=0&&z>=0&&x<nx-1&&y<ny-1&&z<nz-1;
+ for(let row=0;row<H;row++){
+   const y=(row-O[1])/ppm;
+   for(let col=0;col<W;col++){
+     const x=(col-O[0])/ppm;
+     const X=source[0]+x*u[0]+y*d[0],Y=source[1]+x*u[1]+y*d[1],Z=source[2]+x*u[2]+y*d[2];
+     if(!inside(X,Y,Z))continue;
+     const i=Math.floor(X),j=Math.floor(Y),k=Math.floor(Z),idx=i+nx*j+k*slice;
+     const fx=X-i,fy=Y-j,fz=Z-k;
+     const lower=(1-fy)*((1-fx)*a[idx]+fx*a[idx+1])+fy*((1-fx)*a[idx+nx]+fx*a[idx+nx+1]);
+     const h=idx+slice,upper=(1-fy)*((1-fx)*a[h]+fx*a[h+1])+fy*((1-fx)*a[h+nx]+fx*a[h+nx+1]);
+     levels[row*W+col]=(1-fz)*lower+fz*upper;density[row*W+col]=Math.floor((((1-fz)*lower+fz*upper)+120)*255/360);
+     labels[row*W+col]=b[Math.floor(X+.5+1e-9)+nx*Math.floor(Y+.5+1e-9)+slice*Math.floor(Z+.5+1e-9)];
+   }
+ }
+ const runs=new Map();let prev=null,from=0;
+ for(let j=0;j<=280;j++){
+   let depth=j*.25,k=-1;
+   if(j<280){const pt=source.map((v,i)=>v+depth*d[i]);if(inside(...pt))k=b[Math.round(pt[0])+nx*Math.round(pt[1])+slice*Math.round(pt[2])]}
+   if(k!==prev){const length=j-from;if(prev&&(!runs.has(prev)||runs.get(prev).length<length))runs.set(prev,{length,depth:(from+j-1)*.125});from=j;prev=k}
+ }
+ const ct=document.createElement('canvas'),canvas=document.createElement('canvas'),border=document.createElement('canvas');
+ [ct,canvas,border].forEach(c=>{c.width=W;c.height=H});
+ const buffers=[ct,canvas,border].map(c=>c.getContext('2d').createImageData(W,H));
+ const colors=Object.fromEntries(mesh.map(m=>[m.k,parseInt(m.c.slice(1),16)])),orig=k=>k===14?10:k;
+ for(let i=0;i<labels.length;i++){
+   const p=4*i,k=labels[i],g=density[i],gray=buffers[0].data;
+   gray[p]=gray[p+1]=gray[p+2]=g;gray[p+3]=255;
+   if(!(k in colors))continue;
+   const col=colors[k],rgb=buffers[1].data;rgb[p]=col>>16;rgb[p+1]=col>>8&255;rgb[p+2]=col&255;rgb[p+3]=255;
+   const ok=orig(k);
+   if(orig(labels[i-1])!==ok||orig(labels[i+1])!==ok||orig(labels[i-W])!==ok||orig(labels[i+W])!==ok){
+     const e=buffers[2].data,c=colors[ok];e[p]=c>>16;e[p+1]=c>>8&255;e[p+2]=c&255;e[p+3]=255;
+   }
+ }
+ ;[ct,canvas,border].forEach((c,i)=>c.getContext('2d').putImageData(buffers[i],0,0));
+ return {ct,canvas,border,runs,density,labels,volume:vol,levels,windowKey:"60/360"}
+}
+async function getPlane(){
+ const key=[station,q('ang').value,q('offset').value].join('/');
+ if(lastPlane?.key===key)return lastPlane.value;
+ const frame=pose(),id=station,v=await volume(id),value=samplePlane(v,frame);
+ if(key===[station,q('ang').value,q('offset').value].join('/'))lastPlane={key,value};
+ return value
+}
+function fan(ctx){ctx.beginPath();ctx.moveTo(...O);ctx.arc(...O,70*ppm,35*rad,145*rad);ctx.closePath()}
+function marker(ctx,x,y,n,color){ctx.beginPath();ctx.arc(x,y,7.5,0,2*Math.PI);ctx.fillStyle='#163632';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=color;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.fillText(n,x,y+3.5)}
+async function change(){
+ let i=Number(q('ang').value),id=++rev;let result;try{result=await getPlane()}catch(e){q('status').textContent='体数据载入失败，请用支持 gzip 解压的新版浏览器打开。';console.error(e);return}if(id!==rev)return;const {ct,canvas,border,runs}=result;
+ renderGray(result);C.reset();S.reset();C.drawImage(ct,0,0);if(q('contour').checked)C.drawImage(border,0,0);C.save();C.setLineDash([4,5]);C.strokeStyle='#d0fbe4';C.lineWidth=1;fan(C);C.stroke();C.restore();
+ C.fillStyle='white';C.beginPath();C.arc(...O,3,0,7);C.fill();
+ S.fillStyle='#142f30';S.fillRect(0,0,W,H);S.save();fan(S);S.clip();S.fillStyle='#214140';S.fillRect(0,0,W,H);S.drawImage(canvas,0,0);
+ for(let r=10;r<=70;r+=10){S.beginPath();S.arc(...O,r*ppm,0,2*Math.PI);S.strokeStyle='rgba(225,248,231,.25)';S.stroke()}
+ S.restore();sectionFocus(i);fan(S);S.strokeStyle='#97c5ab';S.stroke();
+ S.font='12px sans-serif';S.fillStyle='#d0e4d9';S.textAlign='left';S.fillText('0',O[0]+8,O[1]-4);S.fillText('70 mm',O[0]+6,O[1]+70*ppm+18);
+ const targets=stations[station].targets;let legend=[];
+ targets.forEach((k,j)=>{const hit=runs.get(k);if(!hit)return;if(q('marks').checked)for(const ctx of [C,S])marker(ctx,O[0],O[1]+hit.depth*ppm,j+1,palette[k]);legend.push((j+1)+' · '+anatomicalNames[k]+' '+hit.depth.toFixed(1)+' mm')});
+ q('val').value=(i>0?'+':'')+i+'°';q('mm').value=q('offset').value+' mm';q('status').textContent='中心线定位　'+(legend.join('　　 ')||'当前角度未穿过本站目标标签');drawPoint();drawRuler();draw3();updateNative()
+}
+let probePoint=null;
+function projectToSector(x,y){
+ return y>=0 && Math.hypot(x,y)<=70 && Math.abs(x)<=y*Math.tan(55*rad)
+}
+function pointDetails(){
+ if(!probePoint)return null;
+ const st=stations[station],vol=lastPlane?.value.volume;
+ if(!vol)return null;
+ const local=pose().point(probePoint.x,probePoint.y);
+ const ijk=local.map((n,i)=>sourceOrigin[i]+n/signedSpacing[i]);
+ const xyz=ijk.map((v,i)=>v-vol.lo[i]),i0=xyz.map(Math.floor),f=xyz.map((v,i)=>v-i0[i]);
+ if(i0.some((v,i)=>v<0||v>=vol.size[i]-1))return null;
+ const linear=(x,y,z)=>x+vol.size[0]*(y+vol.size[1]*z);
+ let hu=0;
+ for(let k=0;k<2;k++)for(let j=0;j<2;j++)for(let i=0;i<2;i++){
+   hu+=vol.ct[linear(i0[0]+i,i0[1]+j,i0[2]+k)]*(i?f[0]:1-f[0])*(j?f[1]:1-f[1])*(k?f[2]:1-f[2])
+ }
+ const label=vol.mask[linear(...xyz.map(v=>Math.floor(v+.5+1e-9)))];
+ return {ijk,local,hu,label,inside:projectToSector(probePoint.x,probePoint.y)}
+}
+function cursorGlyph(ctx,x,y,size=8){
+ ctx.save();ctx.lineWidth=3;ctx.strokeStyle='#132522';ctx.beginPath();ctx.arc(x,y,size-3,0,Math.PI*2);ctx.stroke();
+ ctx.lineWidth=1.6;ctx.strokeStyle='#fff19b';ctx.beginPath();ctx.arc(x,y,size-3,0,Math.PI*2);
+ ctx.moveTo(x-size-3,y);ctx.lineTo(x-size+1,y);ctx.moveTo(x+size-1,y);ctx.lineTo(x+size+3,y);
+ ctx.moveTo(x,y-size-3);ctx.lineTo(x,y-size+1);ctx.moveTo(x,y+size-1);ctx.lineTo(x,y+size+3);ctx.stroke();ctx.restore()
+}
+function drawPoint(){
+ const el=q('sample');if(!probePoint){el.textContent='点击 CT 或扇形剖面，核对同一点的结构、CT 值和三维位置。';return}
+ const p=pointDetails();if(!p){el.textContent='所选位置超出病例采样范围。';return}
+ const x=O[0]+probePoint.x*ppm,y=O[1]+probePoint.y*ppm;
+ cursorGlyph(C,x,y);if(p.inside)cursorGlyph(S,x,y);
+ const label=anatomicalNames[p.label]||({2:'右肾',12:'右肾上腺'}[p.label])||'无独立分割标签';
+ el.textContent=label+'　'+Math.round(p.hu)+' HU　·　IJK ('+p.ijk.map(v=>v.toFixed(1)).join(', ')+')　·　'+(p.inside?'扇面内':'扇面外')
+}
+function setSample(canvas,e){
+ const r=canvas.getBoundingClientRect(),x=((e.clientX-r.left)*W/r.width-O[0])/ppm,y=((e.clientY-r.top)*H/r.height-O[1])/ppm;
+ if(canvas===q('sector')&&!projectToSector(x,y))return;
+ if(rulerPick(x,y))return;probePoint={x,y};change()
+}
+for(const id of ['ct','sector']){const c=q(id);c.onclick=e=>setSample(c,e)}
+q('clearPoint').onclick=()=>{probePoint=null;change()};
+
+const norm=a=>Math.hypot(...a)||1,sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+for(const m of mesh){const spans=[0,1,2].map(i=>{const v=m.v.map(p=>p[i]);return [Math.min(...v),Math.max(...v)]});m.center=spans.map(([a,b])=>(a+b)/2);m.span=Math.max(...spans.map(([a,b])=>b-a));let rgb=parseInt(m.c.slice(1),16);m.paint=m.f.map(f=>{let a=m.v[f[0]],b=m.v[f[1]],c=m.v[f[2]],n=cross(sub(b,a),sub(c,a));let light=.82+.22*(-.4*n[0]-.6*n[1]+.7*n[2])/norm(n);return 'rgb('+[rgb>>16,rgb>>8&255,rgb&255].map(x=>Math.round(Math.min(255,x*light))).join(',')+')'})}
+let gpuRenderer;
+const scopeRoutes=/*ROUTES_BEGIN*/[[], [], [], []]/*ROUTES_END*/;
+function createMeshRenderer(){
+ const canvas=document.createElement('canvas');canvas.width=650;canvas.height=470;
+ const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,premultipliedAlpha:false});
+ if(!gl)return null;
+ const program=gl.createProgram();
+ const shaders=[
+  [gl.VERTEX_SHADER,`#version 300 es
+  layout(location=0) in vec3 pos; layout(location=1) in vec3 normal;
+  uniform mat4 camera; out vec3 n;
+  void main(){gl_Position=camera*vec4(pos,1.0);n=normal;}`],
+  [gl.FRAGMENT_SHADER,`#version 300 es
+  precision highp float; in vec3 n; uniform vec4 color;out vec4 pixel;
+  void main(){float light=.82+.22*dot(normalize(n),vec3(-.4,-.6,.7));pixel=vec4(color.rgb*light,color.a);}`]
+ ];
+ for(const [kind,source] of shaders){const shader=gl.createShader(kind);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))return null;gl.attachShader(program,shader)}
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
+ gl.useProgram(program);
+ const matrixLoc=gl.getUniformLocation(program,'camera'),colorLoc=gl.getUniformLocation(program,'color');
+ function upload(data,indices,dynamic=false){
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);const array=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,array);gl.bufferData(gl.ARRAY_BUFFER,data,dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
+  for(let j=0;j<2;j++){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,3,gl.FLOAT,false,24,j*12)}
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+  return {vao,array,length:indices.length}
+ }
+ const entries=mesh.map(m=>{
+  const data=new Float32Array(6*m.v.length),faces=new Uint32Array(m.f.length*3);
+  m.v.forEach((v,i)=>data.set(v,6*i));
+  m.f.forEach((f,i)=>{faces.set(f,i*3);const [a,b,c]=f.map(k=>m.v[k]),n=cross(sub(b,a),sub(c,a));for(const k of f)for(let j=0;j<3;j++)data[k*6+3+j]+=n[j]});
+  for(let i=3;i<data.length;i+=6){const l=Math.hypot(data[i],data[i+1],data[i+2])||1;for(let j=0;j<3;j++)data[i+j]/=l}
+  let rgb=parseInt(m.c.slice(1),16);
+  return {...upload(data,faces),m,center:m.center,rgb:[rgb>>16,rgb>>8&255,rgb&255].map(v=>v/255)}
+ });
+ const rings=57,fanVertices=new Float32Array(6*rings),fanIndices=[];
+ for(let j=2;j<rings;j++)fanIndices.push(0,j-1,j);
+ const fan={...upload(fanVertices,new Uint32Array(fanIndices),true),rgb:[.27,.64,.53],beam:true};
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gpuRenderer=null;draw3()});
+ return function draw({co,si,cp,sp,center,scale,plane,pr}){
+  if(gl.isContextLost())return false;
+  const w=650,h=470,ax=[co,-si,0].map(x=>x*2*scale/w),ay=[si*sp,co*sp,cp].map(x=>x*2*scale/h),az=[si*cp,co*cp,-sp].map(x=>x/600);
+  const offset=a=>-a.reduce((sum,v,j)=>sum+v*center[j],0);
+  gl.uniformMatrix4fv(matrixLoc,false,new Float32Array([ax[0],ay[0],az[0],0,ax[1],ay[1],az[1],0,ax[2],ay[2],az[2],0,offset(ax),offset(ay),offset(az),1]));
+  gl.clearColor(239/255,242/255,233/255,1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  fanVertices.set(plane.p,0);fanVertices.set(plane.n,3);
+  for(let j=1;j<rings;j++){const t=(-55+2*(j-1))*rad;fanVertices.set(plane.point(70*Math.sin(t),70*Math.cos(t)),6*j);fanVertices.set(plane.n,6*j+3)}
+  gl.bindBuffer(gl.ARRAY_BUFFER,fan.array);gl.bufferSubData(gl.ARRAY_BUFFER,0,fanVertices);fan.center=plane.point(0,38);
+  const translucent=[];
+  function paint(item,alpha){if(item.beam)gl.disable(gl.CULL_FACE);else gl.enable(gl.CULL_FACE);
+   gl.uniform4f(colorLoc,...item.rgb,alpha);gl.bindVertexArray(item.vao);gl.drawElements(gl.TRIANGLES,item.length,gl.UNSIGNED_INT,0)}
+  for(const item of entries){const alpha=meshOpacity(item.m);if(alpha===1)paint(item,1);else if(alpha>0)translucent.push([item,alpha,pr(item.center)[2]])}
+  translucent.push([fan,selected?.13:.43,pr(fan.center)[2]]);
+  translucent.sort((a,b)=>b[2]-a[2]);gl.depthMask(false);for(const [item,alpha] of translucent)paint(item,alpha);
+  V.drawImage(canvas,0,0);return true
+ }
+}
+
+function meshOpacity(m){let alpha=selected?(selected===m.k?1:((selected===20||selected===15)&&[8,15,20,25,26].includes(m.k)?(m.k===8?.44:.86):([21,22,23].includes(selected)&&[7,11,21,22,23,24].includes(m.k)?([7,11].includes(m.k)?.13:.57):.035))):(({6:.12,7:.10,3:.11,1:.15,8:.37,9:.70,11:.23})[m.k]||1);if(opacity.has(m.k))alpha=opacity.get(m.k);return alpha}
+function draw3(){if(pending)return;pending=requestAnimationFrame(()=>{pending=0;V.reset();const w=650,h=470;V.fillStyle='#eff2e9';V.fillRect(0,0,w,h);let co=Math.cos(yaw),si=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),focus=mesh.find(m=>m.k===selected),center=focus?focus.center:[-47,-3,-15],scale=zoom*(focus?Math.min(5,330/Math.max(selected===20?87:55,focus.span)):1.72);
+ const pr=([x,y,z])=>{x-=center[0];y-=center[1];z-=center[2];let d=x*si+y*co;return [w/2+scale*(x*co-y*si),h/2-scale*(z*cp+d*sp),d*cp-z*sp]};
+ let plane=pose(),tip=pr(plane.p),arc=[];for(let j=-55;j<=55;j+=2){let a=j*rad,p=pr(plane.point(70*Math.sin(a),70*Math.cos(a)));arc.push(p)}
+ if(gpuRenderer===undefined){try{gpuRenderer=createMeshRenderer()}catch{gpuRenderer=null}}
+ if(!gpuRenderer || !gpuRenderer({co,si,cp,sp,center,scale,plane,pr})){ let faces=[];for(let m of mesh){if(opacity.get(m.k)===0)continue;let v=m.v.map(pr);for(let i=0;i<m.f.length;i++){let [a,b,c]=m.f[i].map(j=>v[j]);if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])>0)continue;let alpha=meshOpacity(m);faces.push([[a,b,c],(a[2]+b[2]+c[2])/3,m.paint[i],alpha])}}
+ for(let j=1;j<arc.length;j++){const a=arc[j-1],b=arc[j];faces.push([[tip,a,b],(tip[2]+a[2]+b[2])/3,'#45a486',selected?.13:.43])}
+ faces.sort((a,b)=>b[1]-a[1]);for(let [pts,z,col,alpha] of faces){V.globalAlpha=alpha;V.fillStyle=col;V.beginPath();V.moveTo(pts[0][0],pts[0][1]);for(let j=1;j<3;j++)V.lineTo(pts[j][0],pts[j][1]);V.closePath();V.fill();if(alpha===1){V.lineWidth=.65;V.strokeStyle=col;V.stroke()}}
+}
+ V.globalAlpha=1;V.strokeStyle='rgba(29,125,105,.8)';V.lineWidth=1.1;V.beginPath();V.moveTo(tip[0],tip[1]);for(let p of arc)V.lineTo(p[0],p[1]);V.closePath();V.stroke();
+ let end=pr(plane.point(-6,0)),end2=pr(plane.point(6,0));V.lineWidth=7;V.lineCap='round';V.strokeStyle='#214742';V.beginPath();V.moveTo(end[0],end[1]);V.lineTo(end2[0],end2[1]);V.stroke();V.fillStyle='#e7fff1';V.beginPath();V.arc(tip[0],tip[1],2,0,7);V.fill();
+ if(q('routes').checked){
+   const line=scopeRoutes[station],plane=pose(),offset=Number(q('offset').value);
+   V.save();V.lineWidth=3.2;V.strokeStyle='#235e54';V.lineJoin='round';V.lineCap='round';V.beginPath();
+   line.forEach((xyz,i)=>{const fraction=Math.max(0,1-(line.length-1-i)/9);const p=pr(xyz.map((v,k)=>v+plane.u[k]*offset*fraction));V[i?'lineTo':'moveTo'](p[0],p[1])});V.stroke();V.setLineDash([4,6]);V.lineWidth=1.35;V.strokeStyle='#caf1ce';V.stroke();V.restore()
+  }
+ if(probePoint){const xyz=pose().point(probePoint.x,probePoint.y),pixel=pr(xyz);cursorGlyph(V,pixel[0],pixel[1],10)}
+ if(rulerPoints.length&&rulerPose===planeKey())paintRuler(V,rulerPoints.map(p=>pr(plane.point(p.x,p.y))));
+ const vascular=[15,20].includes(selected),bowel=[21,22,23].includes(selected);
+ if(vascular||bowel){
+   const ids=vascular?[8,20,15,25,26]:[21,22,23];
+   const keyPoints={8:[258,237,122],20:[264,265,117],15:[294,251,115],25:[238,286,115],26:[276,271,121],21:[232,335,100],22:[195,288,95],23:[278,279,83]};
+   const labels=ids.filter(k=>opacity.get(k)!==0).map(k=>{const [x,y,z]=keyPoints[k],p=pr([(x-329)*.66796875,(250-y)*.66796875,(z-114)*3]);return {k,p,m:mesh.find(m=>m.k===k)}});
+   for(const right of [false,true]){
+     const list=labels.filter(a=>(a.p[0]>w/2)===right&&a.p[0]>=0&&a.p[0]<=w&&a.p[1]>=0&&a.p[1]<=h).sort((a,b)=>a.p[1]-b.p[1]);
+     let last=12;
+     list.forEach(({k,p,m},idx)=>{let ty=Math.min(h-16-(list.length-idx-1)*26,Math.max(last+26,p[1])),x=right?w-9:9;last=ty;
+       V.font='bold 15px sans-serif';let tw=V.measureText(m.name).width+12,l=right?x-tw:x;
+       V.globalAlpha=.85;V.strokeStyle='#43635a';V.lineWidth=1;V.beginPath();V.moveTo(p[0],p[1]);V.lineTo(right?l:l+tw,ty);V.stroke();V.globalAlpha=1;
+       V.beginPath();V.arc(p[0],p[1],3,0,7);V.fillStyle=m.c;V.fill();V.fillStyle='#fafbf6';V.fillRect(l,ty-11,tw,22);
+       V.fillStyle='#21473e';V.textAlign='left';V.fillText(m.name,l+6,ty+5);
+     });
+   }
+ }
+})}
+const sc=q('scene');let drag;sc.onpointerdown=e=>{drag=[e.clientX,e.clientY];sc.setPointerCapture(e.pointerId)};sc.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.011;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.011));drag=[e.clientX,e.clientY];draw3()};sc.onpointerup=sc.onpointercancel=()=>drag=null;sc.onwheel=e=>{e.preventDefault();zoom=Math.max(.6,Math.min(2.4,zoom*Math.exp(-e.deltaY*.001)));draw3()};q('offset').oninput=q('ang').oninput=q('marks').onchange=q('contour').onchange=change;q('reset').onclick=()=>{clearRuler();windowSettings.center=60;windowSettings.width=360;showWindow();q('routes').checked=false;probePoint=null;yaw=.22;pitch=.48;zoom=1;q('ang').value=0;q('marks').checked=true;q('offset').value=0;opacity.clear();showLayer();q('contour').checked=false;choose(0)};
+q('routes').onchange=()=>{if(q('routes').checked)choose(0);else draw3()};
+function stationChange(id){
+ station=id;probePoint=null;clearRuler();
+ for(let j=0;j<stations.length;j++)q('st'+j).setAttribute('aria-pressed',String(id===j));
+ q('ang').value=0;q('offset').value=0;q('stationNote').textContent=stations[id].note;
+ choose(q('routes').checked?0:id===2?20:id===3?18:0)
+}
+stations.forEach((st,i)=>q('st'+i).onclick=()=>stationChange(i));
+for(const m of mesh){let o=new Option(m.name,m.k);q('layer').add(o)}q('layer').value=6;
+function showLayer(){let k=Number(q('layer').value),v=opacity.get(k),base=({6:.12,7:.1,3:.11,1:.15,8:.37,9:.7,11:.23})[k]??1;q('opacity').value=Math.round(100*(v??base));q('alpha').value=v===undefined?'自动':Math.round(v*100)+'%'}
+q('layer').onchange=showLayer;q('opacity').oninput=()=>{opacity.set(Number(q('layer').value),Number(q('opacity').value)/100);showLayer();draw3()};q('auto').onclick=()=>{opacity.delete(Number(q('layer').value));showLayer();draw3()};showLayer();change();
+const stateSchema='eus-plane/v1',caseKey='BTCV-0001/aac170731db3b7a89d21';
+function currentState(){
+ const frame=pose();
+ return {schema:stateSchema,case:caseKey,station:stations[station].name,angle_deg:+q('ang').value,
+   displacement_mm:+q('offset').value,probe_local_mm:frame.p,lateral_axis:frame.u,depth_axis:frame.d,
+   normal_axis:frame.n,ct_window:{...windowSettings},ruler_mm:rulerPose===planeKey()?rulerPoints.map(p=>({...p})):[],scope_route:q('routes').checked,focus:selected,markers:q('marks').checked,ct_outline:q('contour').checked,
+   camera:{yaw,pitch,zoom},opacity:Object.fromEntries(opacity),sample_mm:probePoint&&{...probePoint}}
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+q('saveState').onclick=()=>downloadBlob(new Blob([JSON.stringify(currentState(),null,2)],{type:'application/json'}),'BTCV-0001-'+stations[station].name+'.json');
+function applyState(s){
+ const legal=(v,lo,hi)=>typeof v==='number'&&Number.isFinite(v)&&v>=lo&&v<=hi;
+ if(!s||s.schema!==stateSchema||s.case!==caseKey)throw Error('此记录不属于当前病例或版本。');
+ const st=stations.findIndex(a=>a.name===s.station);
+ if(st<0||!legal(s.angle_deg,-20,20)||!legal(s.displacement_mm,-5,5)||
+ !Number.isInteger(s.angle_deg*2)||!Number.isInteger(s.displacement_mm*2))throw Error('站点或探头姿态超出范围。');
+ const cam=s.camera,pt=s.sample_mm,known=id=>mesh.some(m=>m.k===id);
+ if(!cam||!Number.isFinite(cam.yaw)||!legal(cam.pitch,-1.5,1.5)||!legal(cam.zoom,.6,2.4)||
+ !(s.focus===0||known(s.focus))||typeof s.markers!=='boolean'||typeof s.ct_outline!=='boolean'||
+ !s.opacity||Array.isArray(s.opacity)||typeof s.opacity!=='object'||
+ !Object.entries(s.opacity).every(([id,v])=>known(Number(id))&&legal(v,0,1))||
+ !(pt===null||pt&&legal(pt.x,-O[0]/ppm,(W-O[0])/ppm)&&legal(pt.y,-O[1]/ppm,(H-O[1])/ppm)))throw Error('记录中有无法使用的视图或取点参数。');
+ // Verify coordinate basis before restoring a record produced with another station definition.
+ const cfg=stations[st],t=(cfg.base+s.angle_deg)*rad,n=cross(cfg.u,cfg.v);
+ const expected=[cfg.p.map((v,i)=>v+s.displacement_mm*cfg.u[i]),cfg.u,cfg.v.map((v,i)=>v*Math.cos(t)+n[i]*Math.sin(t))];
+ expected.push(cross(expected[1],expected[2]));
+ if(![s.probe_local_mm,s.lateral_axis,s.depth_axis,s.normal_axis].every((vec,k)=>
+   Array.isArray(vec)&&vec.length===3&&vec.every((v,j)=>Number.isFinite(v)&&Math.abs(v-expected[k][j])<1e-5)))throw Error('记录的坐标基准与当前站点不一致。');
+ const w=s.ct_window===undefined?{center:60,width:360}:s.ct_window,r=s.ruler_mm===undefined?[]:s.ruler_mm;
+ if(!w||!legal(w.center,-1024,2000)||!legal(w.width,1,4096)||!Array.isArray(r)||r.length>2||!r.every(pt=>pt&&legal(pt.x,-O[0]/ppm,(W-O[0])/ppm)&&legal(pt.y,-O[1]/ppm,(H-O[1])/ppm)))throw Error('记录中的调窗或平面测量参数无效。');
+ windowSettings.center=w.center;windowSettings.width=w.width;showWindow();q('routes').checked=s.scope_route===true;stationChange(st);
+ q('ang').value=s.angle_deg;q('offset').value=s.displacement_mm;q('marks').checked=s.markers;q('contour').checked=s.ct_outline;
+ opacity=new Map(Object.entries(s.opacity).map(([k,v])=>[Number(k),v]));showLayer();choose(s.focus);
+ yaw=cam.yaw;pitch=cam.pitch;zoom=cam.zoom;probePoint=pt&&{x:pt.x,y:pt.y};clearRuler();rulerPoints=r.map(p=>({x:p.x,y:p.y}));measuring=rulerPoints.length===1;q('caliper').setAttribute('aria-pressed',String(measuring));return change()
+}
+q('openState').onclick=()=>q('stateFile').click();
+q('stateFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{if(file.size>65536)throw Error('切面记录应为小于 64 KB 的 JSON 文件。');await applyState(JSON.parse(await file.text()));q('reviewMsg').textContent='已恢复切面。'}
+ catch(error){q('reviewMsg').textContent='无法恢复切面。'+(error instanceof SyntaxError?'文件不是有效 JSON。':error.message)}
+ e.target.value=''
+};
+q('figure').onclick=async()=>{
+ const button=q('figure');button.disabled=true;
+ try{
+  await change();await new Promise(requestAnimationFrame);
+  const sheet=document.createElement('canvas');sheet.width=1900;sheet.height=820;
+  const ctx=sheet.getContext('2d');ctx.fillStyle='#f5f4ee';ctx.fillRect(0,0,sheet.width,sheet.height);
+  ctx.fillStyle='#235449';ctx.fillRect(32,28,1836,4);ctx.font='bold 32px sans-serif';ctx.fillText('EUS 上腹部扫查　/　'+stations[station].title,34,83);
+  ctx.fillStyle='#46645b';ctx.font='19px sans-serif';ctx.fillText('BTCV 0001　　探头相对转角 '+q('val').value+'　　轴向位移 '+q('mm').value,34,119);
+  const pane=(sheet.width-4*32)/3;[['ct','CT 斜切面'],['scene','三维探头位置'],['sector','同平面解剖剖面']].forEach(([id,title],i)=>{
+   const x=32+i*(pane+32);ctx.fillStyle='#1f4841';ctx.font='bold 23px sans-serif';ctx.fillText(title,x,166);
+   ctx.drawImage(q(id),x,182,pane,pane*385/532)
+  });
+  ctx.fillStyle='#1f4841';ctx.font='20px sans-serif';ctx.fillText(q('status').textContent,34,654);
+  if(probePoint){ctx.font='18px sans-serif';ctx.fillText(q('sample').textContent,34,692)}
+  if(selected){const target=mesh.find(m=>m.k===selected);ctx.font='18px sans-serif';ctx.fillText('聚焦　'+target.name+'　·　'+target.source,34,728)}
+  ctx.fillStyle='#52695e';ctx.font='17px sans-serif';ctx.fillText('CT 窗位 '+windowSettings.center+' HU　窗宽 '+windowSettings.width+' HU'+(rulerDistance()===null?'':'　　A–B 距离 '+rulerDistance().toFixed(1)+' mm'),34,768);ctx.fillText('来源　MICCAI 2015 Beyond the Cranial Vault，病例 0001。CT 与分割来自同一病例；探头及示意结构未经临床校核。',34,803);
+  const blob=await new Promise(resolve=>sheet.toBlob(resolve,'image/png'));if(!blob)throw Error();
+  downloadBlob(blob,'BTCV-0001-'+stations[station].name+'.png')
+ }catch{q('reviewMsg').textContent='图片生成失败，请重新导出。'}finally{button.disabled=false}
+};
+const axialImages=/*AXIAL_BEGIN*/[]/*AXIAL_END*/;
+const nativePanel=q('native'),ax=q('axial').getContext('2d'),axImages=new Map();
+let nativeSerial=0;
+function nativeImage(k){
+ if(!axImages.has(k)){const im=new Image();const loaded=new Promise((resolve,reject)=>{im.onload=()=>resolve(im);im.onerror=reject});im.src='data:image/webp;base64,'+axialImages[k];axImages.set(k,loaded)}
+ return axImages.get(k)
+}
+function toIJK(p){return p.map((x,i)=>sourceOrigin[i]+x/signedSpacing[i])}
+function axialXY(p){return [(p[0]+.5)*.75,(511.5-p[1])*.75]}
+function lineOnAxial(frame,k){
+ const polygon=[toIJK(frame.p)];
+ for(let j=-55;j<=55;j+=.5){const a=j*rad;polygon.push(toIJK(frame.point(70*Math.sin(a),70*Math.cos(a))))}
+ if(polygon.every(v=>Math.abs(v[2]-k)<1e-7))return {poly:true,points:polygon};
+ const points=[];
+ for(let i=0;i<polygon.length;i++){
+  const a=polygon[i],b=polygon[(i+1)%polygon.length],da=a[2]-k,db=b[2]-k;
+  if(Math.abs(da)<1e-7)points.push(a);
+  if(da*db<0){const f=da/(da-db);points.push(a.map((v,j)=>v+f*(b[j]-v)))}
+ }
+ if(points.length<2)return {poly:false,points};
+ // Convex fan: retain the extreme endpoints even at duplicated polygon vertices.
+ const first=points[0],far=points.reduce((best,v)=>norm(sub(v,first))>norm(sub(best,first))?v:best,first);
+ return {poly:false,points:[first,far]}
+}
+async function updateNative(){
+ const serial=++nativeSerial;if(!nativePanel.open)return;
+ const plane=pose(),p=pointDetails(),ijk=p?p.ijk:toIJK(plane.p),k=Math.max(0,Math.min(axialImages.length-1,Math.round(ijk[2])));
+ try{
+  const im=await nativeImage(k);if(serial!==nativeSerial||!nativePanel.open)return;
+  ax.reset();ax.drawImage(im,0,0,384,384);
+  const cut=lineOnAxial(plane,k);
+  if(cut.points.length){ax.beginPath();cut.points.map(axialXY).forEach(([x,y],j)=>ax[j?'lineTo':'moveTo'](x,y));if(cut.poly){ax.closePath();ax.fillStyle='rgba(83,217,163,.19)';ax.fill()}ax.lineWidth=2;ax.strokeStyle='#72f1b6';ax.stroke()}
+  const pos=axialXY(ijk);cursorGlyph(ax,...pos,9);ax.font='bold 13px sans-serif';ax.fillStyle='#fff';ax.shadowBlur=3;ax.shadowColor='#000';
+  ax.fillText('K = '+k,10,20);ax.fillText('20 mm',12,360);ax.lineWidth=2;ax.strokeStyle='#fff';ax.beginPath();ax.moveTo(12,367);ax.lineTo(12+20/.66796875*.75,367);ax.stroke();
+  q('sliceInfo').textContent='第 '+(k+1)+' / '+axialImages.length+' 层　·　'+(p?'取点':'探头')+'与该层中心相距 '+(Math.abs(ijk[2]-k)*3).toFixed(1)+' mm。'+(cut.poly?'当前扇面与横断层重合。':cut.points.length>=2?'绿线是当前扇面与该层的交线。':'当前扇面在该层没有可见交线。');
+ }catch{if(serial===nativeSerial)q('sliceInfo').textContent='原始层缩略图读取失败。'}
+}
+nativePanel.ontoggle=updateNative;
+const windowSettings={center:60,width:360};
+let rulerPoints=[],rulerPose='',measuring=false;
+function planeKey(){return [station,q('ang').value,q('offset').value].join('/')}
+function renderGray(result){
+ const {levels,ct}=result,key=windowSettings.center+'/'+windowSettings.width;
+ if(result.windowKey===key)return;
+ const ctx=ct.getContext('2d'),img=ctx.createImageData(W,H),out=img.data,low=windowSettings.center-windowSettings.width/2,mul=255/windowSettings.width;
+ for(let i=0,j=0;i<levels.length;i++,j+=4){const g=key==='60/360'?result.density[i]:Math.min(255,Math.max(0,Math.floor((levels[i]-low)*mul)));out[j]=out[j+1]=out[j+2]=g;out[j+3]=255}
+ ctx.putImageData(img,0,0);result.windowKey=key
+}
+function showWindow(){q('center').value=windowSettings.center;q('width').value=windowSettings.width;const pair=windowSettings.center+','+windowSettings.width;q('windowPreset').value=['60,360','70,200','100,600'].includes(pair)?pair:'custom'}
+function rulerDistance(){return rulerPoints.length===2?Math.hypot(rulerPoints[1].x-rulerPoints[0].x,rulerPoints[1].y-rulerPoints[0].y):null}
+function clearRuler(){rulerPoints=[];rulerPose=planeKey();measuring=false;q('caliper').setAttribute('aria-pressed','false')}
+function paintRuler(ctx,points){
+ if(!points.length)return;
+ ctx.save();ctx.strokeStyle='#151e21';ctx.lineWidth=3.5;
+ function path(){ctx.beginPath();points.forEach(([x,y],i)=>{if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke()}
+ path();ctx.lineWidth=1.7;ctx.strokeStyle='#ffd566';path();
+ for(let i=0;i<points.length;i++){const [x,y]=points[i];ctx.fillStyle='#13312e';ctx.strokeStyle='#ffd566';ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fill();ctx.stroke();ctx.fillStyle='#ffe5a4';ctx.font='bold 12px sans-serif';ctx.strokeStyle='#173b36';ctx.lineWidth=3;ctx.strokeText(i?'B':'A',x+7,y-6);ctx.fillText(i?'B':'A',x+7,y-6);ctx.lineWidth=1.7}
+ ctx.restore()
+}
+function drawRuler(){
+ if(rulerPose!==planeKey())clearRuler();
+ const pts=rulerPoints.map(p=>[O[0]+p.x*ppm,O[1]+p.y*ppm]);
+ paintRuler(C,pts);S.save();fan(S);S.clip();paintRuler(S,pts);S.restore();
+ const d=rulerDistance();q('distance').textContent=d!==null?'A–B　'+d.toFixed(1)+' mm':measuring?(rulerPoints.length?'请选择终点 B。':'请选择起点 A。'):'';
+}
+function rulerPick(x,y){
+ if(!measuring)return false;
+ if(rulerPose!==planeKey()){clearRuler();return false}
+ rulerPose=planeKey();rulerPoints.push({x,y});
+ if(rulerPoints.length===2){measuring=false;q('caliper').setAttribute('aria-pressed','false')}
+ change();return true
+}
+q('caliper').onclick=()=>{const was=measuring;clearRuler();measuring=!was;q('caliper').setAttribute('aria-pressed',String(measuring));change()};
+q('eraseRuler').onclick=()=>{clearRuler();change()};
+for(const [id,key,min,max] of [['center','center',-1024,2000],['width','width',1,4096]]){
+ q(id).onchange=()=>{const n=q(id).valueAsNumber;if(Number.isFinite(n))windowSettings[key]=Math.max(min,Math.min(max,Math.round(n)));showWindow();change()}
+}
+q('windowPreset').onchange=()=>{const [center,width]=q('windowPreset').value.split(',').map(Number);if(!Number.isFinite(width))return;Object.assign(windowSettings,{center,width});showWindow();change()};
+q('defaultWindow').onclick=()=>{windowSettings.center=60;windowSettings.width=360;showWindow();change()};
+
+const slicerTemplates=/*SLICER_TEMPLATES_BEGIN*/[]/*SLICER_TEMPLATES_END*/;
+const markupScaffold=/*SLICER_MARKUP_BEGIN*/""/*SLICER_MARKUP_END*/;
+const markupData=/*SLICER_DATA_BEGIN*/{}/*SLICER_DATA_END*/;
+function zippedFiles(entries){
+ const utf8=new TextEncoder(),parts=[],directory=[];let offset=0;
+ const table=Uint32Array.from({length:256},(_,i)=>{let v=i;for(let j=0;j<8;j++)v=(v>>>1)^((v&1)?0xedb88320:0);return v>>>0});
+ const header=(length,fields)=>{const a=new Uint8Array(length),v=new DataView(a.buffer);for(const [at,bytes,value] of fields)v[bytes===4?'setUint32':'setUint16'](at,value,true);return a};
+ for(const [file,content] of entries){
+  const n=utf8.encode(file),b=utf8.encode(content);let crc=0xffffffff;for(const x of b)crc=(crc>>>8)^table[(crc^x)&255];crc^=0xffffffff;
+  const fileHeader=header(30,[[0,4,0x04034b50],[4,2,20],[6,2,0x800],[12,2,0x21],[14,4,crc],[18,4,b.length],[22,4,b.length],[26,2,n.length]]);
+  const central=header(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[8,2,0x800],[14,2,0x21],[16,4,crc],[20,4,b.length],[24,4,b.length],[28,2,n.length],[42,4,offset]]);
+  parts.push(fileHeader,n,b);directory.push(central,n);offset+=fileHeader.length+n.length+b.length
+ }
+ const length=directory.reduce((a,v)=>a+v.length,0);
+ parts.push(...directory,header(22,[[0,4,0x06054b50],[8,2,entries.length],[10,2,entries.length],[12,4,length],[16,4,offset]]));
+ return new Blob(parts,{type:'application/zip'})
+}
+function slicerViewPackage(){
+ const st=stations[station],state=currentState(),frame=pose(),time=new Date().toISOString().replace(/[^0-9]/g,'').slice(0,17);
+ const name='EUS-view-'+(station+1)+'-'+time,folder=name+'-data',files=[];
+ const xml=new DOMParser().parseFromString(slicerTemplates[station],'application/xml');
+ const proto=new DOMParser().parseFromString(markupScaffold,'application/xml');
+ const all=Array.from(xml.documentElement.children),byName=(tag,n)=>all.find(e=>e.tagName===tag&&e.getAttribute('name')===n);
+ function display(model){const id=model.getAttribute('references').match(/display:([^;]+)/)[1];return all.find(e=>e.getAttribute('id')===id)}
+ const ras=([x,y,z])=>[-x,-y,z],sum=(a,b)=>a.map((v,i)=>v+b[i]),scale=(a,t)=>a.map(v=>v*t),dot=(a,b)=>a.reduce((s,v,j)=>s+v*b[j],0);
+ const matrix=(cols,position)=>[0,1,2].flatMap(i=>[cols[0][i],cols[1][i],cols[2][i],position[i]]).concat([0,0,0,1]).join(' ');
+ const r=ras(frame.p),u=ras(frame.u),depth=ras(frame.d),up=scale(depth,-1),centre=sum(r,scale(depth,(H/2-O[1])/ppm));
+ const first=byName('Slice','Red');first.setAttribute('sliceToRAS',matrix([u,up,cross(u,up)],centre));
+ for(const tag of ['Yellow','Green']){const obj=byName('Slice',tag),m=obj.getAttribute('sliceToRAS').split(/\s+/).map(Number);[m[3],m[7],m[11]]=r;obj.setAttribute('sliceToRAS',m.join(' '))}
+ const vd=byName('VolumeDisplay','CaseCT display');vd.setAttribute('window',state.ct_window.width);vd.setAttribute('level',state.ct_window.center);
+ const fan=byName('Model',st.name+' · 虚拟扇面'),delta=xml.importNode(proto.querySelector('LinearTransform'),true);
+ // Rodrigues rotation about the original lateral axis, around the original probe origin.
+ const a=state.angle_deg*rad,rot=x=>sum(sum(scale(x,Math.cos(a)),scale(cross(u,x),Math.sin(a))),scale(u,dot(u,x)*(1-Math.cos(a))));
+ delta.setAttribute('matrixTransformToParent',matrix([[1,0,0],[0,1,0],[0,0,1]].map(rot),sub(r,rot(ras(st.p)))));
+ xml.documentElement.append(delta);fan.setAttribute('references',fan.getAttribute('references')+'transform:'+delta.getAttribute('id')+';');
+ const route=byName('Model',st.name+' · 示意镜路');display(route).setAttribute('visibility',String(state.scope_route));
+ if(state.scope_route&&state.displacement_mm!==0){
+  const id=route.getAttribute('references').match(/storage:([^;]+)/)[1],storage=all.find(n=>n.getAttribute('id')===id);
+  const path=scopeRoutes[station].map((v,i,line)=>sum(v,scale(frame.u,state.displacement_mm*Math.max(0,1-(line.length-1-i)/9))));
+  const file=folder+'/Route.vtp';storage.setAttribute('fileName',file);
+  files.push([file,'<VTKFile type="PolyData" version="0.1" byte_order="LittleEndian"><PolyData><Piece NumberOfPoints="'+path.length+'" NumberOfLines="1" NumberOfVerts="0" NumberOfStrips="0" NumberOfPolys="0"><Points><DataArray type="Float32" NumberOfComponents="3" format="ascii">'+path.flat().join(' ')+'</DataArray></Points><Lines><DataArray type="Int32" Name="connectivity" format="ascii">'+path.map((v,i)=>i).join(' ')+'</DataArray><DataArray type="Int32" Name="offsets" format="ascii">'+path.length+'</DataArray></Lines></Piece></PolyData></VTKFile>'])
+ }
+ for(const m of mesh){const obj=byName('Model',m.name+' · '+m.source);if(!obj)continue;
+  const d=display(obj);d.setAttribute('opacity',meshOpacity(m));d.setAttribute('visibility3D',String(meshOpacity(m)>0));
+  d.setAttribute('visibility2D',String(selected===m.k&&m.source==='教学示意'))}
+ function annotation(type,points){
+  if(!points.length)return;
+  const node=proto.querySelector('Markups'+type),refs=node.getAttribute('references'),file=folder+'/'+type+'.mrk.json';
+  for(const id of [node.getAttribute('id'),...Array.from(refs.matchAll(/(?:display|storage):([^;]+)/g),m=>m[1])]){
+   const n=xml.importNode(proto.querySelector('[id="'+id+'"]'),true);if(n.tagName==='MarkupsJsonStorage')n.setAttribute('fileName',file);xml.documentElement.append(n)
+  }
+  const d=JSON.parse(JSON.stringify(markupData[type])),m=d.markups[0],point=m.controlPoints[0];
+  m.coordinateSystem='LPS';m.controlPoints=points.map((v,i)=>({...point,id:String(i+1),label:v.label,position:frame.point(v.x,v.y)}));
+  m.lastUsedControlPointNumber=points.length;
+  if(type==='Line')m.measurements[0].value=Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y);
+  files.push([file,JSON.stringify(d)])
+ }
+ const single=[];if(probePoint)single.push({...probePoint,label:'P'});
+ if(state.ruler_mm.length===1)single.push({...state.ruler_mm[0],label:'A'});
+ annotation('Fiducial',single);if(state.ruler_mm.length===2)annotation('Line',state.ruler_mm.map((p,j)=>({...p,label:j?'B':'A'})));
+ files.push([name+'.mrml',new XMLSerializer().serializeToString(xml)],[folder+'/view.json',JSON.stringify(state,null,2)]);
+ return {name,blob:zippedFiles(files)}
+}
+q('toSlicer').disabled=slicerTemplates.length!==stations.length;
+q('toSlicer').onclick=()=>{try{const {name,blob}=slicerViewPackage();downloadBlob(blob,name+'.zip');q('reviewMsg').textContent='将切面 ZIP 解压到 Slicer 复核包的 Data 同级目录，再打开新 .mrml。'}catch(e){q('reviewMsg').textContent='Slicer 切面导出失败。';console.error(e)}};
+</script>
+<script src="../reference.js"></script>
+<script>
+function applyAnatomyLayers(opacities){
+ opacity.clear();
+ if(opacities)for(const part of mesh)opacity.set(part.k,opacities[part.k]??0);
+ showLayer();choose(0);
+}
+q('periGastric').onclick=()=>applyAnatomyLayers({1:.24,7:.14,11:.65,10:.9,14:1,15:1,20:.9,8:.38});
+q('periD2').onclick=()=>applyAnatomyLayers({4:.8,11:.30,16:.8,18:1,19:1,10:.8,21:.24,22:.24,23:.2,24:.24});
+q('periReset').onclick=()=>applyAnatomyLayers(null);
+</script>
+</body></html>

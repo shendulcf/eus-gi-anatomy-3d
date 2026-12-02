@@ -1,0 +1,596 @@
+{
+  "case": "BTCV 0001",
+  "spacing": [
+    0.66796875,
+    0.66796875,
+    3.0
+  ],
+  "shape": [
+    512,
+    512,
+    147
+  ],
+  "probe_ijk": [
+    329,
+    250,
+    114
+  ],
+  "probe_local_mm": [
+    0,
+    0,
+    0
+  ],
+  "horizontal_ijk_axis": [
+    1,
+    0,
+    0
+  ],
+  "depth_axis_index_mm": "[0,-cos(4°+offset),sin(4°+offset)]",
+  "local_mm": "(ijk - probe_ijk) * voxel_spacing * [1,-1,1]",
+  "default_relative_deg": 0,
+  "sector_radius_mm": 70,
+  "sector_half_angle_deg": 55,
+  "ct_window_HU": [
+    -120,
+    240
+  ],
+  "image_origin_pixel": [
+    266,
+    88
+  ],
+  "pixels_per_mm": 3.5,
+  "default_markers_mm": {
+    "7": 3.12,
+    "11": 15.62,
+    "10": 25.75
+  },
+  "hashes": {
+    "ct.gz": "aac170731db3b7a89d21562e726f8de1847690874249a94e84511470d0d99dd1",
+    "seg.gz": "03eb6de66768d47e93d26617f1151c1e119cb154c8119ea170811db57b135e25"
+  },
+  "source": "https://huggingface.co/datasets/Live12/btcv/tree/48ca62ae7199bf12316bb4246d3c656032c8f7c1/RawData/Training",
+  "orientation_note": "No qform or sform in source. Shared local voxel grid only; no scanner-space claim.",
+  "structures": [
+    {
+      "display_id": 1,
+      "name": "脾脏",
+      "source": "病例分割",
+      "original_BTCV_id": 1
+    },
+    {
+      "display_id": 3,
+      "name": "左肾",
+      "source": "病例分割",
+      "original_BTCV_id": 3
+    },
+    {
+      "display_id": 7,
+      "name": "胃",
+      "source": "病例分割",
+      "original_BTCV_id": 7
+    },
+    {
+      "display_id": 8,
+      "name": "腹主动脉",
+      "source": "病例分割",
+      "original_BTCV_id": 8
+    },
+    {
+      "display_id": 10,
+      "name": "联合静脉标签其余部分",
+      "source": "联合标签分区",
+      "original_BTCV_id": 10
+    },
+    {
+      "display_id": 11,
+      "name": "胰腺",
+      "source": "病例分割",
+      "original_BTCV_id": 11
+    },
+    {
+      "display_id": 5,
+      "name": "食管（扫描范围内）",
+      "source": "病例分割",
+      "original_BTCV_id": 5
+    },
+    {
+      "display_id": 13,
+      "name": "左肾上腺",
+      "source": "病例分割",
+      "original_BTCV_id": 13
+    },
+    {
+      "display_id": 6,
+      "name": "肝脏",
+      "source": "病例分割",
+      "original_BTCV_id": 6
+    },
+    {
+      "display_id": 4,
+      "name": "胆囊",
+      "source": "病例分割",
+      "original_BTCV_id": 4
+    },
+    {
+      "display_id": 9,
+      "name": "下腔静脉",
+      "source": "病例分割",
+      "original_BTCV_id": 9
+    },
+    {
+      "display_id": 14,
+      "name": "脾静脉（胰后段）",
+      "source": "联合标签分区",
+      "original_BTCV_id": 10
+    },
+    {
+      "display_id": 20,
+      "name": "腹腔干",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 25,
+      "name": "肝总动脉起始段",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 26,
+      "name": "胃左动脉起始段",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 15,
+      "name": "脾动脉",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 16,
+      "name": "肠系膜上静脉",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 17,
+      "name": "肠系膜上动脉",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 18,
+      "name": "胆管（肝外）",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 19,
+      "name": "主胰管",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 21,
+      "name": "十二指肠球部",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 24,
+      "name": "十二指肠上部远端",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 22,
+      "name": "十二指肠降部",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    },
+    {
+      "display_id": 23,
+      "name": "十二指肠水平部",
+      "source": "教学示意",
+      "original_BTCV_id": null
+    }
+  ],
+  "splenic_vein_partition": "Connected portion of original label 10 at I>=290; proximal boundary chosen for display, unreviewed.",
+  "duct_scope": "Extrahepatic bile ducts (cystic, common hepatic, common bile duct) and main pancreatic duct; illustrative centre lines.",
+  "arterial_connections": {
+    "aorta_label": 8,
+    "celiac_origin_ijk": [
+      258,
+      249,
+      118
+    ],
+    "celiac_bifurcation_ijk": [
+      269,
+      271,
+      116
+    ],
+    "illustrative_branches": [
+      "脾动脉",
+      "肝总动脉起始段",
+      "胃左动脉起始段"
+    ]
+  },
+  "duodenal_sequence": [
+    "胃幽门侧",
+    "十二指肠球部",
+    "十二指肠上部远端",
+    "十二指肠降部",
+    "十二指肠水平部"
+  ],
+  "stations": [
+    {
+      "name": "胃体",
+      "ijk": [
+        329,
+        250,
+        114
+      ],
+      "u": [
+        1,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1,
+        0
+      ],
+      "base": 4,
+      "title": "胃体 · 胰体尾",
+      "note": "从胃体观察胰腺与胰后静脉。",
+      "targets": [
+        7,
+        11,
+        14
+      ],
+      "p": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "lo": [
+        202,
+        119,
+        104
+      ],
+      "size": [
+        255,
+        173,
+        25
+      ]
+    },
+    {
+      "name": "十二指肠降部",
+      "ijk": [
+        195,
+        288,
+        95
+      ],
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "base": 7,
+      "title": "十二指肠降部 · 胰头",
+      "note": "虚拟探头位于示意降部，朝向胰头。",
+      "targets": [
+        11,
+        10,
+        8
+      ],
+      "p": [
+        -89.5078125,
+        -25.3828125,
+        -57.0
+      ],
+      "lo": [
+        154,
+        227,
+        65
+      ],
+      "size": [
+        173,
+        93,
+        61
+      ]
+    },
+    {
+      "name": "经胃腹腔干",
+      "ijk": [
+        300,
+        276,
+        119
+      ],
+      "u": [
+        -0.5014459835649072,
+        -0.6554725932593394,
+        -0.5647190496631929
+      ],
+      "v": [
+        -0.7567664453974075,
+        0.6486569531977778,
+        -0.08092406433656488
+      ],
+      "base": 0,
+      "title": "经胃 · 腹腔干",
+      "note": "从胃内以腹主动脉为标志，观察前壁的腹腔干起源。腹腔干轮廓来自教学模型。",
+      "targets": [
+        7,
+        8
+      ],
+      "p": [
+        -19.37109375,
+        -17.3671875,
+        15.0
+      ],
+      "lo": [
+        125,
+        97,
+        91
+      ],
+      "size": [
+        274,
+        293,
+        53
+      ]
+    },
+    {
+      "name": "十二指肠球部",
+      "ijk": [
+        232,
+        335,
+        101
+      ],
+      "u": [
+        -0.9822295289488352,
+        -0.18377546041844917,
+        0.03810160900718387
+      ],
+      "v": [
+        -0.13664785831268675,
+        0.8394082724922185,
+        0.5260428831285384
+      ],
+      "base": 0,
+      "title": "十二指肠球部 · 胆道",
+      "note": "虚拟探头位于示意球部。以病例静脉标签为参照，观察肝外胆管的示意交线。",
+      "targets": [
+        11,
+        10,
+        9
+      ],
+      "p": [
+        -64.79296875,
+        -56.77734375,
+        -39.0
+      ],
+      "lo": [
+        85,
+        186,
+        91
+      ],
+      "size": [
+        279,
+        213,
+        37
+      ]
+    }
+  ],
+  "relative_rotation_deg": [
+    -20,
+    20
+  ],
+  "translation_mm": [
+    -5,
+    5
+  ],
+  "assets": {
+    "1": "Organ_Spleen",
+    "3": "Organ_LeftKidney",
+    "4": "Biliary_Gallbladder",
+    "5": "GI_Esophagus",
+    "6": "Organ_Liver",
+    "7": "GI_Stomach",
+    "8": "Vessel_Aorta",
+    "9": "Vessel_IVC",
+    "10": "Vessel_PortalSplenicRemainder",
+    "11": "Organ_Pancreas",
+    "13": "Organ_LeftAdrenal",
+    "14": "Vessel_SplenicVein",
+    "15": "Vessel_SplenicArtery",
+    "16": "Vessel_SMV",
+    "17": "Vessel_SMA",
+    "18": "Biliary_ExtrahepaticDucts",
+    "19": "Duct_MainPancreatic",
+    "20": "Vessel_CeliacTrunk",
+    "21": "GI_DuodenalBulb",
+    "22": "GI_DuodenumD2",
+    "23": "GI_DuodenumD3",
+    "24": "GI_DistalD1",
+    "25": "Vessel_CommonHepaticOrigin",
+    "26": "Vessel_LeftGastricOrigin"
+  },
+  "blender_mm_to_gltf_m": "(x,z,-y) * 0.001",
+  "scope_routes": {
+    "coordinates": "case-local millimetres",
+    "source": "illustrative paths through segmented esophagus/stomach and illustrative duodenum",
+    "stations": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "gi_surface": {
+    "labels": [
+      5,
+      7
+    ],
+    "isotropic_grid_mm": 0.8,
+    "gaussian_sigma_mm": 1.35,
+    "protected_neighbour_labels": [
+      10,
+      11
+    ],
+    "protection_full_to_mm": 3,
+    "protection_taper_to_mm": 8,
+    "qa": "surface-QA.json",
+    "source_script": "rebuild_gi.py",
+    "compared_to": "original label isosurface in case-local millimetres"
+  },
+  "reference_atlas": {
+    "project": "https://github.com/ashemag/human-atlas/tree/1c38bf35c254a891200d3cedecfd57abebe83d8d",
+    "source": "BodyParts3D 4.0",
+    "credit": "© The Database Center for Life Science",
+    "license": "CC BY 4.0",
+    "atlas_only": true,
+    "registered_to_case": false,
+    "parts": [
+      {
+        "id": "FJ1853",
+        "concept": "FMA50735",
+        "zh": "门静脉",
+        "en": "Hepatic portal vein",
+        "group": "静脉"
+      },
+      {
+        "id": "FJ1895",
+        "concept": "FMA7198",
+        "zh": "胰腺",
+        "en": "Pancreas",
+        "group": "胰胆"
+      },
+      {
+        "id": "FJ1896",
+        "concept": "FMA10419",
+        "zh": "胰管",
+        "en": "Pancreatic duct",
+        "group": "胰胆"
+      },
+      {
+        "id": "FJ1928",
+        "concept": "FMA14749",
+        "zh": "肠系膜上动脉",
+        "en": "Superior mesenteric artery",
+        "group": "动脉"
+      },
+      {
+        "id": "FJ2011",
+        "concept": "FMA14749",
+        "zh": "肠系膜上动脉",
+        "en": "Superior mesenteric artery",
+        "group": "动脉"
+      },
+      {
+        "id": "FJ2561",
+        "concept": "FMA7196",
+        "zh": "脾",
+        "en": "Spleen",
+        "group": "胰胆"
+      },
+      {
+        "id": "FJ2562",
+        "concept": "FMA14773",
+        "zh": "脾动脉",
+        "en": "Splenic artery",
+        "group": "动脉"
+      },
+      {
+        "id": "FJ2564",
+        "concept": "FMA7148",
+        "zh": "胃",
+        "en": "Stomach",
+        "group": "腔道"
+      },
+      {
+        "id": "FJ2573",
+        "concept": "FMA7206",
+        "zh": "十二指肠",
+        "en": "Duodenum",
+        "group": "腔道"
+      },
+      {
+        "id": "FJ2817",
+        "concept": "FMA7202",
+        "zh": "胆囊",
+        "en": "Gallbladder",
+        "group": "胰胆"
+      },
+      {
+        "id": "FJ3078",
+        "concept": "FMA14771",
+        "zh": "肝总动脉",
+        "en": "Common hepatic artery",
+        "group": "动脉"
+      },
+      {
+        "id": "FJ3079",
+        "concept": "FMA14668",
+        "zh": "肝总管",
+        "en": "Common hepatic duct",
+        "group": "胰胆"
+      },
+      {
+        "id": "FJ3080",
+        "concept": "FMA14539",
+        "zh": "胆囊管",
+        "en": "Cystic duct",
+        "group": "胰胆"
+      },
+      {
+        "id": "FJ3420",
+        "concept": "FMA14773",
+        "zh": "脾动脉",
+        "en": "Splenic artery",
+        "group": "动脉"
+      },
+      {
+        "id": "FJ3421",
+        "concept": "FMA14812",
+        "zh": "腹腔干",
+        "en": "Celiac trunk",
+        "group": "动脉"
+      },
+      {
+        "id": "FJ3544",
+        "concept": "FMA14773",
+        "zh": "脾动脉",
+        "en": "Splenic artery",
+        "group": "动脉"
+      },
+      {
+        "id": "FJ3640",
+        "concept": "FMA14773",
+        "zh": "脾动脉",
+        "en": "Splenic artery",
+        "group": "动脉"
+      },
+      {
+        "id": "FJ3641",
+        "concept": "FMA14331",
+        "zh": "脾静脉",
+        "en": "Splenic vein",
+        "group": "静脉"
+      },
+      {
+        "id": "FJ3647",
+        "concept": "FMA14332",
+        "zh": "肠系膜上静脉",
+        "en": "Superior mesenteric vein",
+        "group": "静脉"
+      }
+    ]
+  }
+}

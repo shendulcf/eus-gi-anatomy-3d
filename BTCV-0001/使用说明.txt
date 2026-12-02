@@ -1,0 +1,43 @@
+EUS 上腹部解剖图谱　|　BTCV 0001
+
+离线查看
+解压后，用新版 Chrome、Edge、Firefox 或 Safari 打开 atlas.html。首次载入会在本机解压所选站点的 CT 数据。视频 EUS-four-stations.mp4 可直接播放。
+
+观察位
+胃体（胰体尾）、经胃腹腔干、十二指肠球部（胆道）、十二指肠降部（胰头）。调整转角和轴向位移时，CT 与标签使用同一病例坐标重采样。「镜路示意」显示从扫描范围内食管起始处到站点的虚拟轨迹。
+点击 CT 或扇形剖面可查看 HU、连续体素坐标 IJK 和三维位置。「原始 CT 横断层定位」显示该点或探头最近的原始层缩略图。CT 斜切面默认显示 −120 至 240 HU，可选择窄窗、宽窗或输入窗位与窗宽。横断层缩略图沿用默认显示窗；取点数值由原始体数据三线性插值得出。
+点击「两点测距」，在 CT 或扇形剖面依次点 A、B。距离以该切面内的毫米坐标计算，体素间距为 0.668 × 0.668 × 3.0 mm。切换观察位或改变探头姿态会清除量尺，单独调窗会保留量尺。切面记录可恢复窗口、量尺及取点，导出的 PNG 标注窗值与 A–B 距离。
+「保存切面记录」生成 JSON，「打开切面记录」恢复站点、探头、相机、图层与取点。「导出当前三联图」生成可用于复核的 PNG。
+
+三维资产
+BTCV-0001.blend 在 Blender 4.3.2 验证。时间轴第 13、38、63、88 帧分别为胃体、降部、腹腔干和球部默认位。Scope_Routes 为镜路曲线；Render_Detail 为渲染使用的较高密度表面。BTCV-0001.glb 使用 glTF 的米制、Y 向上坐标；根节点附带站点与局部毫米镜路记录。
+工程维护时，将脚本、geometry.json、atlas.html 与 .blend 放在同一目录。从该目录运行：
+  blender -b BTCV-0001.blend --python-exit-code 1 -P export_assets.py
+脚本更新 GLB、网页的几何和镜路。站点的坐标基准需与 CT 采样配置一致。
+从 geometry.json 中记录的镜像版本取得 img0001.nii.gz 和 label0001.nii.gz 后，可独立验证网页体数据：
+  python rebuild_mpr.py img0001.nii.gz label0001.nii.gz --check
+需要 NumPy、SciPy 和支持 WebP 的 Pillow。geometry.json 保留来源、文件散列、结构来源和站点坐标。
+
+来源与边界
+Landman 等，MICCAI 2015 Beyond the Cranial Vault，腹部病例 0001。
+原始项目　https://www.synapse.org/Synapse:syn3193805
+病例镜像　https://huggingface.co/datasets/Live12/btcv
+原始文件没有记录 scanner RAS 仿射；这里保留病例共享体素网格及其局部毫米坐标。原始影像、病例分割、联合标签的显示分区和教学示意在图谱中分别标记。新增的腹腔干、肝外胆管、十二指肠和虚拟镜路未经临床校核。彩色扇面是 CT 解剖剖面。
+
+转到 3D Slicer
+先完整解压独立的 BTCV-0001-Slicer.zip。图谱中的「导出 Slicer 切面」会生成一个小型 ZIP。将其中的 .mrml 和同名 -data 文件夹放到上述病例包的 Data 同级目录，在 Slicer 5.12 中打开新的 .mrml。探头姿态、扇面、窗位窗宽、已完成的两点量尺和取点采用同一病例局部坐标，网页视角与 Slicer 窗口布局可以不同。临床解剖准确性仍需医师确认。
+
+胃肠表面与解剖对照
+网页中「毗邻图层」提供胃后壁与脾血管、胰头与胆管两种组合。展开「标准解剖对照」可独立旋转参考模型、按系统显隐，或单选结构查看 FMA 与 FJ 标识。组合图层的交互思路参考 BodyVista。本病例和参考人体各用自己的坐标。
+胃及扫描范围内食管从原始标签的物理距离场重建，显示网格为 0.8 mm 等方体素，Gaussian σ 1.35 mm。距胰腺及门静脉/脾静脉联合标签 3 mm 内优先采用原始标签边界，至 8 mm 渐变过渡，再用窗化 sinc 滤波及减面。原始两种掩膜均只有一个连通域。无全局闭运算。近邻面复核距离见 surface-QA.json，指网格采样顶点到原始 0.5 等值面的单向最近距离。食管在扫描上界保留开口，计算体积时临时封口。网格调整仅用于显示，CT、原始标签和测距仍沿用原始体素。胃标签包含胃壁与胃腔，不能从本病例区分内外壁或判断具体隆起是不是黏膜皱襞。十二指肠各段是独立标识、连续放样的教学示意。
+从病例标签重建同款表面：
+  python rebuild_gi.py label0001.nii.gz geometry.json mesh-output
+结果含高低模三角网格（NPZ；v 为病例局部毫米坐标，f 为从 0 开始的三角形索引）及质检结果。stomach-comparison.png 为相同方向与光照下的前后对照。
+
+开源资源
+human-atlas · https://github.com/ashemag/human-atlas/tree/1c38bf35c254a891200d3cedecfd57abebe83d8d
+BodyParts3D 4.0 © The Database Center for Life Science，CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+上游署名与处理记录 · https://github.com/ashemag/human-atlas/blob/1c38bf35c254a891200d3cedecfd57abebe83d8d/public/ATTRIBUTION.md
+本图谱选取上腹部网格，转换为毫米，坐标保留 0.01 mm，重新配色并添加中文名。同一结构的多个 FJ 网格使用同一名称。参考模型未与病例配准。
+BodyVista · https://github.com/FreedomIntelligence/BodyVista/tree/166c94b5f80bf371cba0295467427ed8c14edddf
+采用其区域分层观察的交互思路。病例几何及随包的参考模型均未使用 BodyVista 的第三方资产。
