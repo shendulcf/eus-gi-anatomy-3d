@@ -590,6 +590,27 @@
         "zh": "肠系膜上静脉",
         "en": "Superior mesenteric vein",
         "group": "静脉"
+      },
+      {
+        "id": "FJ1932",
+        "concept": "FMA3789",
+        "zh": "腹主动脉",
+        "en": "Abdominal aorta",
+        "group": "动脉"
+      },
+      {
+        "id": "FJ3441",
+        "concept": "FMA10951",
+        "zh": "下腔静脉",
+        "en": "Inferior vena cava",
+        "group": "静脉"
+      },
+      {
+        "id": "FJ3659",
+        "concept": "FMA10951",
+        "zh": "下腔静脉",
+        "en": "Inferior vena cava",
+        "group": "静脉"
       }
     ]
   }
