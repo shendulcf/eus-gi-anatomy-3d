@@ -10,3 +10,7 @@
 *.zip
 __pycache__/
 .DS_Store
+
+# Public reference viewer downloads
+!/assets/EUS-BodyParts3D-reference.blend
+!/assets/EUS-BodyParts3D-reference.glb

@@ -10,7 +10,7 @@
 
 ## 下载标准解剖模型
 
-[GitHub Release](https://github.com/shendulcf/eus-gi-anatomy-3d/releases/tag/v0.1.0-reference) 提供 Blender 工程、GLB 和署名说明。两个模型都包含与网页对应的 19 个网格、材质及结构标识。使用 Blender 4.3 重新导出：
+[下载 Blender 工程](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.blend) · [下载 GLB](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.glb) · [署名与许可](ATTRIBUTION.md)。两个模型都包含与网页对应的 19 个网格、材质及结构标识。使用 Blender 4.3 重新导出：
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P scripts/export_reference.py -- /tmp/eus-reference
