@@ -24,7 +24,9 @@
 <option value="celiac" selected>经胃 · 腹腔干</option><option value="gastric">胃体 · 胰体</option>
 <option value="duodenum">十二指肠 · 胰头与下腔静脉</option><option value="">标准解剖全貌</option>
 </select></label>
-<label>扇面转角 <input type="range" id="refTurn" min="-35" max="35" value="0"><output id="refTurnValue">0°</output></label></div>
+<label>水平转向 <input type="range" id="refTurn" min="-180" max="180" step="1" value="0"><output id="refTurnValue" for="refTurn">0°</output></label>
+<label>上下倾斜 <input type="range" id="refTilt" min="-90" max="90" step="1" value="0"><output id="refTiltValue" for="refTilt">0°</output></label>
+<button id="refPoseReset" type="button">复位扇面</button></div>
 <p id="refStationNote" role="status"></p>
 <div class="refgrid"><div><canvas width="700" height="520" aria-label="可旋转的上腹部标准解剖参考模型" id="refCanvas"></canvas>
 <div class="refcontrols"><label>旋转 <input type="range" id="refYaw" min="-180" max="180" value="20"></label><button id="refReset">复位视角</button></div></div>
@@ -36,5 +38,5 @@
 <p>线条由参考网格与扇面相交计算。采用教学示意探头位置，画面是几何轮廓。切换「标准解剖全貌」可收起扇面。</p>
 </section></div></div></details>
 </main>
-<script src="./reference.js?v=31"></script>
+<script src="./reference.js?v=32"></script>
 </body></html>

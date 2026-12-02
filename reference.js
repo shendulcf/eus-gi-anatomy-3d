@@ -30,10 +30,20 @@
    const rotation=Number(el('refTurn').value)*Math.PI/180;
    const angle=Math.atan2(target[0]-origin[0],target[2]-origin[2])+rotation;
    const sin=Math.sin(angle),cos=Math.cos(angle);
+   const tilt=Number(el('refTilt').value)*Math.PI/180;
+   const up=Math.sin(tilt),forward=Math.cos(tilt);
+   // Y points superiorly. Tilt the depth axis around the fan's local lateral axis.
+   const lateral=[cos,0,-sin],depth=[sin*forward,up,cos*forward];
+   const normal=[-sin*up,forward,-cos*up];
    return {
      origin,note:station.note,
-     fromPlane:(u,d)=>[origin[0]+u*cos+d*sin,origin[1],origin[2]-u*sin+d*cos],
-     toPlane:([x,,z])=>[(x-origin[0])*cos-(z-origin[2])*sin,(x-origin[0])*sin+(z-origin[2])*cos]
+     fromPlane:(u,d)=>origin.map((v,i)=>v+u*lateral[i]+d*depth[i]),
+     coordinates:([x,y,z])=>{
+       x-=origin[0];y-=origin[1];z-=origin[2];
+       return [x*lateral[0]+z*lateral[2],
+               x*depth[0]+y*depth[1]+z*depth[2],
+               x*normal[0]+y*normal[1]+z*normal[2]];
+     }
    };
  }
  function fanPoints(pose){
@@ -59,9 +69,12 @@
    if(!scan)return;
    el('refSlicePanel').hidden=!pose;
    el('refTurn').disabled=!pose;
-   if(!pose){el('refStationNote').textContent='';return}
-   el('refStationNote').textContent=pose.note;
+   el('refTilt').disabled=!pose;
+   el('refPoseReset').disabled=!pose;
    el('refTurnValue').textContent=el('refTurn').value+'°';
+   el('refTiltValue').textContent=el('refTilt').value+'°';
+   el('refStationNote').textContent=pose?pose.note:'';
+   if(!pose)return;
    const brush=scan.getContext('2d'), px=3.2, x0=scan.width/2, y0=24;
    function fan(radius){
      brush.beginPath();
@@ -82,15 +95,16 @@
      brush.fillText(depth+' mm',x0+8,y0+depth*px-4);
    }
    for(const part of visible){
+     const vertices=part.v.map(pose.coordinates);
      brush.beginPath();
      for(const face of part.f){
        const intersections=[];
        for(let i=0;i<3;i++){
-         const a=part.v[face[i]],b=part.v[face[(i+1)%3]];
-         const da=a[1]-pose.origin[1],db=b[1]-pose.origin[1];
+         const a=vertices[face[i]],b=vertices[face[(i+1)%3]];
+         const da=a[2],db=b[2];
          if((da<0)===(db<0))continue;
          const t=da/(da-db);
-         intersections.push(pose.toPlane([a[0]+(b[0]-a[0])*t,pose.origin[1],a[2]+(b[2]-a[2])*t]));
+         intersections.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);
        }
        if(intersections.length!==2)continue;
        const [[ax,ay],[bx,by]]=intersections;
@@ -103,7 +117,14 @@
    fan(radius);brush.strokeStyle='#b5c8c2';brush.lineWidth=1;brush.stroke();
  }
  if(stationSelect){
-   stationSelect.onchange=()=>{el('refTurn').value=0;refresh()};
+   const resetFan=()=>{
+     el('refTurn').value=0;
+     el('refTilt').value=0;
+     refresh();
+   };
+   stationSelect.onchange=resetFan;
+   el('refPoseReset').onclick=resetFan;
+   el('refTilt').oninput=refresh;
    el('refTurn').oninput=refresh;
  }
  function draw(){

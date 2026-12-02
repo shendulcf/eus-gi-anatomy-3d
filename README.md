@@ -8,7 +8,7 @@
 
 参考网格来自 BodyParts3D 4.0，© The Database Center for Life Science，依据 CC BY 4.0 分发。上游 human-atlas 简化并打包网格，本项目选取上腹部结构、转换为毫米、坐标保留 0.01 mm，并添加中文名称和配色。FMA 与 FJ 标识保留在 `reference.js`。图层组织参考 BodyVista。[上游署名](https://github.com/ashemag/human-atlas/blob/1c38bf35c254a891200d3cedecfd57abebe83d8d/public/ATTRIBUTION.md) · [BodyParts3D 许可](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [BodyVista](https://github.com/FreedomIntelligence/BodyVista)
 
-[在线打开](https://shendulcf.github.io/eus-gi-anatomy-3d/)。在「虚拟扫查站点」切换胃体、经胃腹腔干和十二指肠站点。扇面截面来自标准解剖网格与教学示意探头的几何相交。
+[在线打开](https://shendulcf.github.io/eus-gi-anatomy-3d/)。在「虚拟扫查站点」切换胃体、经胃腹腔干和十二指肠站点。可围绕固定探头水平转向 −180° 至 +180°，上下倾斜 −90° 至 +90°（正角度朝头侧），步长 1°。「复位扇面」恢复当前站点的默认方向。右侧截面根据当前扇面与参考网格的交线实时绘制。
 
 肝脏由同一参考人体的 8 个肝实质网格组合显示，可通过「显示系统 → 肝脏」整体显隐。食管下段取自原始食管网格 FJ2563，自下端沿头脚方向保留 70 mm。近端截口为显示边界。
 
