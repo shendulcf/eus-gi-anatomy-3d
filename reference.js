@@ -8,12 +8,17 @@
  for(const group of groupNames){
    const label=document.createElement('label'),input=document.createElement('input');
    input.type='checkbox';input.checked=true;label.append(input,group);groups.append(label);
-   checkboxes.set(group,input);input.onchange=()=>{focus.value='';refresh()};
+   checkboxes.set(group,input);input.onchange=()=>{focus.value='';updateSection()};
  }
  for(const name of [...new Set(parts.map(p=>p.zh))])focus.add(new Option(name,name));
  let yaw=20,pitch=-.12,drag=null,frame=0;
+ let sectionDirty=true;
+ function updateSection(){
+   sectionDirty=true;
+   refresh();
+ }
  function refresh(){
-   if(!panel.open||frame)return;
+   if((panel.tagName==='DETAILS'&&!panel.open)||frame)return;
    frame=requestAnimationFrame(()=>{frame=0;draw()});
  }
  const stationSelect=el('refStation'), scan=el('refSection');
@@ -68,6 +73,8 @@
  function drawSection(visible,pose){
    if(!scan)return;
    el('refSlicePanel').hidden=!pose;
+   const overview=el('refOverview');
+   if(overview)overview.hidden=!!pose;
    el('refTurn').disabled=!pose;
    el('refTilt').disabled=!pose;
    el('refPoseReset').disabled=!pose;
@@ -82,7 +89,7 @@
      brush.arc(x0,y0,radius,Math.PI/2-halfAngle,Math.PI/2+halfAngle);
      brush.closePath();
    }
-   brush.fillStyle='#1e3734';brush.fillRect(0,0,scan.width,scan.height);
+   brush.fillStyle='#172e34';brush.fillRect(0,0,scan.width,scan.height);
    const radius=depthMm*px;
    fan(radius);
    brush.save();brush.clip();
@@ -120,22 +127,27 @@
    const resetFan=()=>{
      el('refTurn').value=0;
      el('refTilt').value=0;
-     refresh();
+     updateSection();
    };
    stationSelect.onchange=resetFan;
    el('refPoseReset').onclick=resetFan;
-   el('refTilt').oninput=refresh;
-   el('refTurn').oninput=refresh;
+   el('refTilt').oninput=updateSection;
+   el('refTurn').oninput=updateSection;
  }
  function draw(){
    const picked=focus.value;
    const visible=parts.filter(p=>picked?p.zh===picked:checkboxes.get(p.group).checked);
-   const description=visible.map(p=>p.zh+' · '+p.concept+' / '+p.id);
-   el('refInfo').textContent=picked?description.join('，'):visible.length?visible.length+' 个可见网格。拖动可旋转，选择单一结构可查看其解剖标识。':'请选择一个系统。';
-   if(picked==='食管下段')el('refInfo').textContent+='。从完整食管下端沿头脚方向截取 70 mm，近端开口为显示边界。';
-   ctx.fillStyle='#edf2eb';ctx.fillRect(0,0,canvas.width,canvas.height);
+   if(canvas.closest('.stage'))ctx.clearRect(0,0,canvas.width,canvas.height);
+   else {ctx.fillStyle='#edf2eb';ctx.fillRect(0,0,canvas.width,canvas.height)}
    const pose=scanPose();
-   drawSection(visible,pose);
+   if(sectionDirty){
+     drawSection(visible,pose);
+     const description=visible.map(p=>p.zh+' · '+p.concept+' / '+p.id);
+     let info=picked?description.join('，'):visible.length?visible.length+' 个可见网格。':'请选择一个系统。';
+     if(picked==='食管下段')info+='。从完整食管下端沿头脚方向截取 70 mm，近端开口为显示边界。';
+     if(el('refInfo').textContent!==info)el('refInfo').textContent=info;
+     sectionDirty=false;
+   }
    if(!visible.length&&!pose)return;
    const co=Math.cos(yaw*Math.PI/180),si=Math.sin(yaw*Math.PI/180),cp=Math.cos(pitch),sp=Math.sin(pitch);
    const faces=[];let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
@@ -144,13 +156,15 @@
      return [u,v,d*cp+y*sp];
    }
    function fit(point){
-     const [u,v]=project(point);
+     expandBounds(project(point));
+   }
+   function expandBounds([u,v]){
      xmin=Math.min(xmin,u);xmax=Math.max(xmax,u);ymin=Math.min(ymin,v);ymax=Math.max(ymax,v);
    }
    if(pose){fit(pose.origin);fanPoints(pose).forEach(fit)}
    for(const part of visible){
-     part.v.forEach(fit);
      const points=part.v.map(project);
+     points.forEach(expandBounds);
      const rgb=part.color.match(/[a-f0-9]{2}/g).map(n=>parseInt(n,16));
      for(const indices of part.f){
        const [a,b,c]=indices.map(i=>points[i]);
@@ -169,7 +183,7 @@
    ctx.restore();
  }
  panel.addEventListener('toggle',refresh);
- focus.onchange=()=>{for(const [group,input] of checkboxes)input.checked=!focus.value||parts.some(p=>p.zh===focus.value&&p.group===group);refresh()};
+ focus.onchange=()=>{for(const [group,input] of checkboxes)input.checked=!focus.value||parts.some(p=>p.zh===focus.value&&p.group===group);updateSection()};
  slider.oninput=()=>{yaw=Number(slider.value);refresh()};
  canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(!drag)return;yaw=((yaw+(e.clientX-drag[0])*.6+540)%360)-180;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];slider.value=Math.round(yaw);refresh()};
