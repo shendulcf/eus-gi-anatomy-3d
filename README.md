@@ -16,6 +16,16 @@
 
 肠系膜上静脉在十二指肠水平部前方跨过。图谱对该交叉处做了局部几何修正，网页与两份下载模型使用同一份修正网格。位移参数见[模型处理说明](ATTRIBUTION.md)。
 
+## 网格相交复核
+
+在 33 个网格的 528 种两两组合中，本轮局部修正使有表面相交的组合从 76 对减少到 55 对。余下包括同一解剖名称下的网格、血管或腔道连接区域，以及需要对照影像复核的界面。[逐对记录](tests/mesh_contacts.tsv)列出了网格编号和复核状态。分类描述几何接触的位置；临床解剖精度仍需独立评估。
+
+发布前可以在仓库根目录运行以下检查，对比网页、Blender、GLB 的网格相交记录，并检查十二指肠水平部与肠系膜上血管的前后顺序。
+
+```sh
+blender -b --python-exit-code 1 -P tests/test_mesh_contacts.py
+```
+
 ## 下载标准解剖模型
 
 [下载 Blender 工程](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.blend) · [下载 GLB](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.glb) · [署名与许可](ATTRIBUTION.md)。两个模型都包含与网页对应的 33 个网格、材质及结构标识。使用 Blender 4.3 重新导出：
