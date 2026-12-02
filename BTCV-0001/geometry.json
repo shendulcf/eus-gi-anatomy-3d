@@ -674,6 +674,20 @@
         "zh": "肝脏",
         "en": "Hepatovenous segment VIII",
         "group": "肝脏"
+      },
+      {
+        "id": "FJ3145",
+        "concept": "FMA7205",
+        "zh": "左肾",
+        "en": "Left kidney",
+        "group": "泌尿系统"
+      },
+      {
+        "id": "FJ3147",
+        "concept": "FMA7204",
+        "zh": "右肾",
+        "en": "Right kidney",
+        "group": "泌尿系统"
       }
     ]
   }

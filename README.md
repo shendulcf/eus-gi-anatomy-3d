@@ -4,7 +4,7 @@
 
 ## 浏览标准解剖
 
-下载或克隆仓库后，用 Chrome 或 Edge 打开根目录的 `index.html`。在图中拖动可旋转，亦可按系统显隐或聚焦单个结构。页面包含 31 个参考网格，涵盖肝脏、食管下段、胃、十二指肠、胰胆和主要血管，包括腹主动脉与下腔静脉。
+下载或克隆仓库后，用 Chrome 或 Edge 打开根目录的 `index.html`。在图中拖动可旋转，亦可按系统显隐或聚焦单个结构。页面包含 33 个参考网格，涵盖肝脏、食管下段、胃、十二指肠、胰胆、双肾和主要血管，包括腹主动脉与下腔静脉。
 
 参考网格来自 BodyParts3D 4.0，© The Database Center for Life Science，依据 CC BY 4.0 分发。上游 human-atlas 简化并打包网格，本项目选取上腹部结构、转换为毫米、坐标保留 0.01 mm，并添加中文名称和配色。FMA 与 FJ 标识保留在 `reference.js`。图层组织参考 BodyVista。[上游署名](https://github.com/ashemag/human-atlas/blob/1c38bf35c254a891200d3cedecfd57abebe83d8d/public/ATTRIBUTION.md) · [BodyParts3D 许可](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [BodyVista](https://github.com/FreedomIntelligence/BodyVista)
 
@@ -14,7 +14,7 @@
 
 ## 下载标准解剖模型
 
-[下载 Blender 工程](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.blend) · [下载 GLB](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.glb) · [署名与许可](ATTRIBUTION.md)。两个模型都包含与网页对应的 31 个网格、材质及结构标识。使用 Blender 4.3 重新导出：
+[下载 Blender 工程](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.blend) · [下载 GLB](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.glb) · [署名与许可](ATTRIBUTION.md)。两个模型都包含与网页对应的 33 个网格、材质及结构标识。使用 Blender 4.3 重新导出：
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P scripts/export_reference.py -- /tmp/eus-reference
