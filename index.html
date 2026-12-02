@@ -17,7 +17,7 @@
 </head>
 <body><main>
 <header><h1>EUS 上腹部标准解剖图谱</h1></header>
-<p>旋转模型，按系统显隐，或单独查看胃、十二指肠、胰腺和血管。病例图谱的生成方法见 <a href="https://github.com/shendulcf/eus-gi-anatomy-3d#readme">项目说明</a>。</p>
+<p>旋转模型，按系统显隐，或单独查看肝脏、食管下段、胃、十二指肠、胰腺和血管。病例图谱的生成方法见 <a href="https://github.com/shendulcf/eus-gi-anatomy-3d#readme">项目说明</a>。</p>
 <p>下载标准解剖模型　<a href="./assets/EUS-BodyParts3D-reference.blend" download>Blender 工程</a> · <a href="./assets/EUS-BodyParts3D-reference.glb" download>GLB</a> · <a href="https://github.com/shendulcf/eus-gi-anatomy-3d/blob/main/ATTRIBUTION.md">署名与许可</a></p>
 <details id="refAtlas" open><summary>标准解剖与 EUS 扫查演示 · BodyParts3D</summary>
 <div class="refscan"><label>虚拟扫查站点 <select id="refStation">
@@ -28,7 +28,7 @@
 <p id="refStationNote" role="status"></p>
 <div class="refgrid"><div><canvas width="700" height="520" aria-label="可旋转的上腹部标准解剖参考模型" id="refCanvas"></canvas>
 <div class="refcontrols"><label>旋转 <input type="range" id="refYaw" min="-180" max="180" value="20"></label><button id="refReset">复位视角</button></div></div>
-<div><h3>上腹部毗邻关系</h3><p>同一参考人体的胃、十二指肠、胰胆与血管。参考人体采用独立坐标。</p>
+<div><h3>上腹部毗邻关系</h3><p>肝脏可单独显隐，方便观察其后方结构。参考人体采用独立坐标。</p>
 <label>观察结构 <select id="refFocus"><option value="">组合全貌</option></select></label><fieldset id="refGroups"><legend>显示系统</legend></fieldset>
 <p id="refInfo" aria-live="polite"></p><p class="refcredit">BodyParts3D © The Database Center for Life Science，CC BY 4.0。网格选自 human-atlas，保留 FMA 与 FJ 标识，坐标转换为毫米并取整至 0.01 mm。<a href="https://github.com/ashemag/human-atlas">项目</a> · <a href="https://creativecommons.org/licenses/by/4.0/">许可</a></p><section id="refSlicePanel">
 <h3>扇面解剖截面</h3>
@@ -36,5 +36,5 @@
 <p>线条由参考网格与扇面相交计算。采用教学示意探头位置，画面是几何轮廓。切换「标准解剖全貌」可收起扇面。</p>
 </section></div></div></details>
 </main>
-<script src="./reference.js?v=22"></script>
+<script src="./reference.js?v=31"></script>
 </body></html>

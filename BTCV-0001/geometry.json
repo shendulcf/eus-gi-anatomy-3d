@@ -611,6 +611,69 @@
         "zh": "下腔静脉",
         "en": "Inferior vena cava",
         "group": "静脉"
+      },
+      {
+        "id": "FJ2563",
+        "concept": "FMA7131",
+        "zh": "食管下段",
+        "en": "Distal esophagus (display crop)",
+        "group": "腔道"
+      },
+      {
+        "id": "FJ2816",
+        "concept": "FMA13365",
+        "zh": "肝脏",
+        "en": "Caudate lobe of liver",
+        "group": "肝脏"
+      },
+      {
+        "id": "FJ2818",
+        "concept": "FMA15739",
+        "zh": "肝脏",
+        "en": "Hepatovenous segment II",
+        "group": "肝脏"
+      },
+      {
+        "id": "FJ2819",
+        "concept": "FMA15741",
+        "zh": "肝脏",
+        "en": "Hepatovenous segment III",
+        "group": "肝脏"
+      },
+      {
+        "id": "FJ2820",
+        "concept": "FMA15742",
+        "zh": "肝脏",
+        "en": "Hepatovenous segment IV",
+        "group": "肝脏"
+      },
+      {
+        "id": "FJ2821",
+        "concept": "FMA15743",
+        "zh": "肝脏",
+        "en": "Hepatovenous segment V",
+        "group": "肝脏"
+      },
+      {
+        "id": "FJ2822",
+        "concept": "FMA15744",
+        "zh": "肝脏",
+        "en": "Hepatovenous segment VI",
+        "group": "肝脏"
+      },
+      {
+        "id": "FJ2823",
+        "concept": "FMA15746",
+        "zh": "肝脏",
+        "en": "Hepatovenous segment VIII",
+        "group": "肝脏"
+      },
+      {
+        "id": "FJ2824",
+        "concept": "FMA15746",
+        "zh": "肝脏",
+        "en": "Hepatovenous segment VIII",
+        "group": "肝脏"
       }
     ]
   }
