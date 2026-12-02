@@ -8,6 +8,14 @@
 
 参考网格来自 BodyParts3D 4.0，© The Database Center for Life Science，依据 CC BY 4.0 分发。上游 human-atlas 简化并打包网格，本项目选取上腹部结构、转换为毫米、坐标保留 0.01 mm，并添加中文名称和配色。FMA 与 FJ 标识保留在 `reference.js`。图层组织参考 BodyVista。[上游署名](https://github.com/ashemag/human-atlas/blob/1c38bf35c254a891200d3cedecfd57abebe83d8d/public/ATTRIBUTION.md) · [BodyParts3D 许可](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [BodyVista](https://github.com/FreedomIntelligence/BodyVista)
 
+## 下载标准解剖模型
+
+[GitHub Release](https://github.com/shendulcf/eus-gi-anatomy-3d/releases/tag/v0.1.0-reference) 提供 Blender 工程、GLB 和署名说明。两个模型都包含与网页对应的 19 个网格、材质及结构标识。使用 Blender 4.3 重新导出：
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P scripts/export_reference.py -- /tmp/eus-reference
+```
+
 ## 本地生成病例图谱
 
 病例模板用到 BTCV 0001 原始 CT、标签和对应 Blender 工程。请从 [BTCV 原项目](https://www.synapse.org/Synapse:syn3193805/wiki/217753) 按其访问条款取得原始影像和分割，并准备已取得的病例工程。输入校验值和站点坐标见 [几何清单](BTCV-0001/geometry.json)。病例影像及其模型、截图和 Slicer 复核包存放在原病例工作区。
