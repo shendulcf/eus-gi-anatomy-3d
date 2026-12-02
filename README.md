@@ -14,6 +14,8 @@
 
 肝脏由同一参考人体的 8 个肝实质网格组合显示，可通过「显示系统 → 肝脏」整体显隐。食管下段取自原始食管网格 FJ2563，自下端沿头脚方向保留 70 mm。近端截口为显示边界。
 
+肠系膜上静脉在十二指肠水平部前方跨过。图谱对该交叉处做了局部几何修正，网页与两份下载模型使用同一份修正网格。位移参数见[模型处理说明](ATTRIBUTION.md)。
+
 ## 下载标准解剖模型
 
 [下载 Blender 工程](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.blend) · [下载 GLB](https://github.com/shendulcf/eus-gi-anatomy-3d/raw/refs/heads/main/assets/EUS-BodyParts3D-reference.glb) · [署名与许可](ATTRIBUTION.md)。两个模型都包含与网页对应的 33 个网格、材质及结构标识。使用 Blender 4.3 重新导出：
