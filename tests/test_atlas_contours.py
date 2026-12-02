@@ -102,6 +102,16 @@ def verify(url):
         settle(page)
         assert set(legend.get_by_role("button").all_text_contents()) == previous
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#refFocus").select_option("ducts")
+        settle(page)
+        expect(station).to_have_value("duodenum")
+        assert set(legend.get_by_role("button").all_text_contents()) == {"胰管", "胆总管"}
+        for name in ("胆总管", "胰管"):
+            legend.get_by_role("button", name=name, exact=True).click()
+            expect(page.locator("#modelCaption")).to_contain_text(name)
+        page.locator("#refFocus").select_option("肝总管")
+        settle(page)
+        expect(legend.get_by_role("button")).to_have_count(0)
         assert not errors, errors
         browser.close()
 

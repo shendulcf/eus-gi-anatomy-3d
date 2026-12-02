@@ -33,7 +33,7 @@ def asset_surfaces(path):
     for obj in bpy.context.scene.objects:
         if obj.type != "MESH":
             continue
-        identifier = obj["bodyparts3d_id"]
+        identifier = obj["atlas_id"]
         assert identifier not in surfaces, identifier
         vertices = []
         for vertex in obj.data.vertices:
@@ -50,6 +50,15 @@ def verify(label, surfaces, identifiers, known, joins):
                 if surfaces[pair[0]].overlap(surfaces[pair[1]])}
     assert not contacts - known, f"{label}: new surface intersections {contacts - known}"
     assert not joins - contacts, f"{label}: missing junction contacts {joins - contacts}"
+
+    # Fixed landmarks on the source FJ3079 surface. Test both ends in every
+    # representation so a translated or swapped derivative cannot pass by touching elsewhere.
+    for point, ids, radius_mm in [
+        ((-22.93, 1161.11, 30.38), ("FJ3079", "FJ3080", "FJ3079-distal"), 0.7),
+        ((-43.27, 1100.76, 20.08), ("FJ3079-distal", "FJ1896", "FJ2573"), 1.5),
+    ]:
+        for identifier in ids:
+            assert surfaces[identifier].find_nearest(point)[3] < radius_mm, (label, identifier, point)
 
     # Atlas coordinates in mm, +Z anterior. Surface nonintersection alone
     # cannot detect accidentally placing a vessel on the wrong side of D3.
@@ -74,7 +83,7 @@ def main():
     known = {pair(row) for row in rows}
     joins = {pair(row) for row in rows if row["status"] == "连接区域"}
     web = web_surfaces()
-    assert len(web) == 33, "Update the asset inventory if structures have been added"
+    assert len(web) == 34, "Update the asset inventory if structures have been added"
     contacts = verify("web", web, set(web), known, joins)
     for suffix in (".blend", ".glb"):
         exported = asset_surfaces(ASSETS.with_suffix(suffix))

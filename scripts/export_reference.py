@@ -31,8 +31,12 @@ def build_mesh(part, collection, parent):
     collection.objects.link(obj)
     obj.parent = parent
     obj["label_zh"] = part["zh"]
-    obj["fma_id"] = part["concept"]
-    obj["bodyparts3d_id"] = part["id"]
+    if part["concept"].startswith("FMA"):
+        obj["fma_id"] = part["concept"]
+    else:
+        obj["anatomical_concept"] = part["concept"]
+    obj["atlas_id"] = part["id"]
+    obj["bodyparts3d_id"] = part.get("sourceId", part["id"])
 
     material = bpy.data.materials.new(name)
     hex_color = part["color"].removeprefix("#")
