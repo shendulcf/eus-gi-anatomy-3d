@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123d42">
   <title>EUS 上腹部标准解剖图谱</title>
-  <link rel="stylesheet" href="./atlas.css">
+  <link rel="stylesheet" href="./atlas.css?v=35">
 </head>
 <body>
   <header class="mast">
@@ -31,8 +31,8 @@
     </div>
     <noscript>请启用 JavaScript 以使用交互图谱，或在页底下载模型。</noscript>
     <div class="workspace" id="refAtlas">
-      <section class="model panel">
-        <div class="panel-head"><h2>三维解剖</h2><span>拖动模型可旋转</span></div>
+      <section class="model panel" id="modelView">
+        <div class="panel-head"><h2>三维解剖</h2><span id="modelCaption">拖动模型可旋转</span></div>
         <div class="stage"><canvas width="700" height="520" id="refCanvas" aria-label="可旋转的上腹部标准解剖模型"></canvas></div>
         <div class="camera">
           <label for="refYaw">观察视角</label>
@@ -42,7 +42,8 @@
       </section>
       <section class="scan panel">
         <div class="panel-head"><h2>扇面解剖截面</h2><span>几何交线</span></div>
-        <div id="refSlicePanel"><canvas width="560" height="304" id="refSection" aria-label="探头扇面与可见解剖结构的交线，深度单位毫米"></canvas></div>
+        <div id="refSlicePanel"><canvas width="560" height="304" id="refSection" aria-label="探头扇面与可见解剖结构的交线，深度单位毫米"></canvas>
+        </div>
         <p id="refOverview" hidden>选择一个扫查站点，即可查看对应的扇面截面。</p>
         <div class="probe">
           <p id="refStationNote" role="status"></p>
@@ -55,6 +56,13 @@
             <input type="range" id="refTilt" min="-90" max="90" value="0">
           </div>
           <button id="refPoseReset" type="button">复位扇面</button>
+        </div>
+        <div class="contours">
+          <h3 id="contourHeading">当前截面结构</h3>
+          <p id="contourHint">点选轮廓或名称，在三维模型中透视定位。</p>
+          <div id="contourLegend" role="group" aria-labelledby="contourHeading" aria-describedby="contourHint"></div>
+          <p id="contourStatus" role="status"></p>
+          <a id="locateModel" href="#modelView" hidden>查看三维定位 ↑</a>
         </div>
       </section>
       <section class="layers panel">
@@ -75,6 +83,6 @@
     <p>BodyParts3D © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     <p>网格选自 <a href="https://github.com/ashemag/human-atlas">human-atlas</a>，保留 FMA 与 FJ 标识。<a href="https://github.com/shendulcf/eus-gi-anatomy-3d/blob/main/ATTRIBUTION.md">署名与处理说明</a></p>
   </footer>
-  <script src="./reference.js?v=34" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
+  <script src="./reference.js?v=35" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
 </body>
 </html>

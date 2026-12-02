@@ -94,3 +94,15 @@ footer { border-top: 1px solid var(--border); padding: 16px 0 24px; }
   .panel-head, .camera, .probe, .layers { padding-inline: 12px; }
   .camera { gap: 8px; }
 }
+
+.contours { border-top: 1px solid var(--border); padding: 12px 18px 16px; }
+.contours h3 { margin: 0; font-size: 16px; }
+.contours p { margin: 3px 0; color: var(--secondary); font-size: 14px; }
+#contourLegend { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+#contourLegend button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; font-size: 14px; }
+#contourLegend button::before { content: ""; width: 12px; border-top: 3px solid var(--line-color); }
+#contourLegend button[aria-pressed="true"] { background: var(--ink); color: white; }
+#contourStatus:empty { display: none; }
+#refSection { cursor: crosshair; }
+#locateModel { font-size: 14px; color: var(--accent); }
+@media (min-width: 761px) { #locateModel { display: none; } }

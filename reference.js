@@ -70,6 +70,108 @@
    ctx.fillStyle='#106347';ctx.fill();
    ctx.strokeStyle='#fff';ctx.lineWidth=1.5/scale;ctx.stroke();
  }
+ // Clip a plane-intersection segment to the finite sector (coordinates in mm).
+ const fanSlope=Math.tan(halfAngle);
+ function clipToSector(a,b){
+   let lo=0,hi=1;
+   const dx=b[0]-a[0],dy=b[1]-a[1];
+   for(const side of [-1,1]){
+     const start=fanSlope*a[1]+side*a[0],end=fanSlope*b[1]+side*b[0];
+     if(start<0&&end<0)return null;
+     if(start<0)lo=Math.max(lo,start/(start-end));
+     if(end<0)hi=Math.min(hi,start/(start-end));
+   }
+   const length2=dx*dx+dy*dy;
+   if(!length2||lo>=hi)return null;
+   const nearest=-(a[0]*dx+a[1]*dy)/length2;
+   const x=a[0]+nearest*dx,y=a[1]+nearest*dy;
+   const remaining=depthMm*depthMm-x*x-y*y;
+   if(remaining<=0)return null;
+   const reach=Math.sqrt(remaining/length2);
+   lo=Math.max(lo,nearest-reach);hi=Math.min(hi,nearest+reach);
+   if(lo>=hi)return null;
+   return [a[0]+lo*dx,a[1]+lo*dy,a[0]+hi*dx,a[1]+hi*dy];
+ }
+
+ const px=3.2,sectionTop=24;
+ let contours=new Map(),marked='',repaintSection=false;
+ const legend=el('contourLegend');
+ function buildContours(visible,pose){
+   const result=new Map();
+   for(const part of visible){
+     const vertices=part.v.map(pose.coordinates);
+     for(const face of part.f){
+       const intersections=[];
+       for(let i=0;i<3;i++){
+         const a=vertices[face[i]],b=vertices[face[(i+1)%3]];
+         if((a[2]<0)===(b[2]<0))continue;
+         const t=a[2]/(a[2]-b[2]);
+         intersections.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);
+       }
+       if(intersections.length!==2)continue;
+       const segment=clipToSector(...intersections);
+       if(!segment)continue;
+       let entry=result.get(part.zh);
+       if(!entry){
+         entry={path:new Path2D(),color:part.color};
+         result.set(part.zh,entry);
+       }
+       const [ax,ay,bx,by]=segment,x0=scan.width/2;
+       entry.path.moveTo(x0+ax*px,sectionTop+ay*px);
+       entry.path.lineTo(x0+bx*px,sectionTop+by*px);
+     }
+   }
+   return result;
+ }
+
+ function mark(name){
+   marked=name;
+   repaintSection=true;
+   refresh();
+ }
+
+ function syncLegend(pose){
+   if(!legend)return;
+   legend.parentElement.hidden=!pose;
+   const buttons=new Map(Array.from(legend.children,b=>[b.dataset.name,b]));
+   for(const [name,button] of buttons)if(!contours.has(name))button.remove();
+   for(const [name,entry] of contours){
+     let button=buttons.get(name);
+     if(!button){
+       button=document.createElement('button');
+       button.type='button';button.dataset.name=name;button.textContent=name;
+       button.style.setProperty('--line-color',entry.color);
+       button.onclick=()=>mark(marked===name?'':name);
+       legend.append(button);
+     }
+     button.setAttribute('aria-pressed',String(marked===name));
+   }
+   el('contourHint').hidden=!contours.size;
+   el('modelCaption').textContent=marked?'透视定位 · '+marked:'拖动模型可旋转';
+   el('locateModel').hidden=!marked;
+   const message=marked?'已定位'+marked+'，再次点选可取消。':
+     contours.size||!pose?'':'当前扇面内没有可见轮廓。可调整角度或打开解剖图层。';
+   if(el('contourStatus').textContent!==message)el('contourStatus').textContent=message;
+ }
+
+ if(scan&&legend)scan.onclick=event=>{
+   const rect=scan.getBoundingClientRect(),ratio=scan.width/rect.width;
+   const x=(event.clientX-rect.left)*ratio,y=(event.clientY-rect.top)*scan.height/rect.height;
+   const brush=scan.getContext('2d');
+   brush.save();
+   let hit='';
+   // Search narrow to wide so a nearby thin vessel wins over a distant contour.
+   for(const width of [2,5,9,14]){
+     brush.lineWidth=width*ratio;
+     for(const [name,{path}] of contours){
+       if(brush.isPointInStroke(path,x,y)){hit=name;break}
+     }
+     if(hit)break;
+   }
+   brush.restore();
+   mark(hit===marked?'':hit);
+ };
+
  function drawSection(visible,pose){
    if(!scan)return;
    el('refSlicePanel').hidden=!pose;
@@ -81,8 +183,13 @@
    el('refTurnValue').textContent=el('refTurn').value+'°';
    el('refTiltValue').textContent=el('refTilt').value+'°';
    el('refStationNote').textContent=pose?pose.note:'';
+   if(sectionDirty){
+     contours=pose?buildContours(visible,pose):new Map();
+     if(!contours.has(marked))marked='';
+   }
+   syncLegend(pose);
    if(!pose)return;
-   const brush=scan.getContext('2d'), px=3.2, x0=scan.width/2, y0=24;
+   const brush=scan.getContext('2d'),x0=scan.width/2,y0=sectionTop;
    function fan(radius){
      brush.beginPath();
      brush.moveTo(x0,y0);
@@ -101,24 +208,14 @@
      brush.fillStyle='#b5c8c2';brush.font='12px sans-serif';
      brush.fillText(depth+' mm',x0+8,y0+depth*px-4);
    }
-   for(const part of visible){
-     const vertices=part.v.map(pose.coordinates);
-     brush.beginPath();
-     for(const face of part.f){
-       const intersections=[];
-       for(let i=0;i<3;i++){
-         const a=vertices[face[i]],b=vertices[face[(i+1)%3]];
-         const da=a[2],db=b[2];
-         if((da<0)===(db<0))continue;
-         const t=da/(da-db);
-         intersections.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);
-       }
-       if(intersections.length!==2)continue;
-       const [[ax,ay],[bx,by]]=intersections;
-       brush.moveTo(x0+ax*px,y0+ay*px);
-       brush.lineTo(x0+bx*px,y0+by*px);
-     }
-     brush.lineWidth=1.8;brush.strokeStyle=part.color;brush.stroke();
+   for(const [name,{path,color}] of contours){
+     if(name===marked)continue;
+     brush.strokeStyle=color;brush.lineWidth=1.8;brush.stroke(path);
+   }
+   if(marked){
+     const {path,color}=contours.get(marked);
+     brush.strokeStyle='#fff';brush.lineWidth=5.5;brush.stroke(path);
+     brush.strokeStyle=color;brush.lineWidth=2.5;brush.stroke(path);
    }
    brush.restore();
    fan(radius);brush.strokeStyle='#b5c8c2';brush.lineWidth=1;brush.stroke();
@@ -129,7 +226,7 @@
      el('refTilt').value=0;
      updateSection();
    };
-   stationSelect.onchange=resetFan;
+   stationSelect.onchange=()=>{marked='';resetFan()};
    el('refPoseReset').onclick=resetFan;
    el('refTilt').oninput=updateSection;
    el('refTurn').oninput=updateSection;
@@ -140,8 +237,11 @@
    if(canvas.closest('.stage'))ctx.clearRect(0,0,canvas.width,canvas.height);
    else {ctx.fillStyle='#edf2eb';ctx.fillRect(0,0,canvas.width,canvas.height)}
    const pose=scanPose();
-   if(sectionDirty){
+   if(sectionDirty||repaintSection){
      drawSection(visible,pose);
+     repaintSection=false;
+   }
+   if(sectionDirty){
      const description=visible.map(p=>p.zh+' · '+p.concept+' / '+p.id);
      let info=picked?description.join('，'):visible.length?visible.length+' 个可见网格。':'请选择一个系统。';
      if(picked==='食管下段')info+='。从完整食管下端沿头脚方向截取 70 mm，近端开口为显示边界。';
@@ -150,7 +250,7 @@
    }
    if(!visible.length&&!pose)return;
    const co=Math.cos(yaw*Math.PI/180),si=Math.sin(yaw*Math.PI/180),cp=Math.cos(pitch),sp=Math.sin(pitch);
-   const faces=[];let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+   const faces=[],overlay=[];let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
    function project([x,y,z]){
      const u=x*co+z*si,d=z*co-x*si,v=y*cp-d*sp;
      return [u,v,d*cp+y*sp];
@@ -166,19 +266,26 @@
      const points=part.v.map(project);
      points.forEach(expandBounds);
      const rgb=part.color.match(/[a-f0-9]{2}/g).map(n=>parseInt(n,16));
+     const bucket=marked&&part.zh===marked?overlay:faces;
+     const dim=!!marked&&part.zh!==marked;
+     const base=dim?[204,217,217]:rgb;
      for(const indices of part.f){
        const [a,b,c]=indices.map(i=>points[i]);
        const ab=b.map((n,i)=>n-a[i]),ac=c.map((n,i)=>n-a[i]);
        const nx=ab[1]*ac[2]-ab[2]*ac[1],ny=ab[2]*ac[0]-ab[0]*ac[2],nz=ab[0]*ac[1]-ab[1]*ac[0];
        const light=.69+.32*Math.abs((-.32*nx+.46*ny+.82*nz)/(Math.hypot(nx,ny,nz)||1));
-       faces.push({a,b,c,depth:a[2]+b[2]+c[2],color:'rgb('+rgb.map(n=>Math.round(n*light)).join(',')+')'});
+       const shade=dim ? .8+.2*light : light;
+       const color='rgb('+base.map(n=>Math.round(n*shade)).join(',')+')';
+       bucket.push({a,b,c,depth:a[2]+b[2]+c[2],color});
      }
    }
-   faces.sort((a,b)=>a.depth-b.depth);
+   const byDepth=(a,b)=>a.depth-b.depth;
+   faces.sort(byDepth);
+   overlay.sort(byDepth);
    const scale=Math.min(645/Math.max(1,xmax-xmin),455/Math.max(1,ymax-ymin));
    ctx.save();ctx.translate(350,260);ctx.scale(scale,-scale);ctx.translate(-(xmin+xmax)/2,-(ymin+ymax)/2);
    ctx.lineWidth=.45/scale;ctx.lineJoin='round';
-   for(const {a,b,c,color} of faces){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();ctx.fillStyle=color;ctx.strokeStyle=color;ctx.fill();ctx.stroke()}
+   for(const {a,b,c,color} of faces.concat(overlay)){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();ctx.fillStyle=color;ctx.strokeStyle=color;ctx.fill();ctx.stroke()}
    if(pose)paintFan(pose,project,scale);
    ctx.restore();
  }

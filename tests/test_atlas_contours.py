@@ -1,0 +1,112 @@
+"""Browser acceptance for the published atlas or a local checkout.
+
+Install Playwright for Python and Chromium, then run this file directly.
+Pass an optional URL to test a deployment.
+"""
+from contextlib import contextmanager
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from shutil import which
+from threading import Thread
+import sys
+
+from playwright.sync_api import expect, sync_playwright
+
+
+@contextmanager
+def local_atlas():
+    root = Path(__file__).resolve().parents[1]
+    handler = partial(SimpleHTTPRequestHandler, directory=str(root))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/"
+        finally:
+            server.shutdown()
+
+
+def settle(page):
+    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+
+
+def image(canvas):
+    return canvas.evaluate("c => c.toDataURL()")
+
+
+def verify(url):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=which("chromium"))
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        assert page.goto(url).ok
+        station = page.locator("#refStation")
+        legend = page.locator("#contourLegend")
+        scan = page.locator("#refSection")
+        model = page.locator("#refCanvas")
+        status = page.locator("#contourStatus")
+        for key, target in [("celiac", "腹腔干"), ("gastric", "胰腺"), ("duodenum", "下腔静脉")]:
+            station.select_option(key)
+            settle(page)
+            button = legend.get_by_role("button", name=target, exact=True)
+            expect(button).to_have_count(1)
+            baseline, overview = image(scan), image(model)
+            button.focus()
+            page.keyboard.press("Enter")
+            expect(button).to_have_attribute("aria-pressed", "true")
+            expect(status).to_contain_text(target)
+            assert image(scan) != baseline and image(model) != overview
+            page.locator("#locateModel").click()
+            expect(page.locator("#modelCaption")).to_contain_text(target)
+            section = image(scan)
+            page.locator("#refYaw").fill("60")
+            settle(page)
+            assert image(scan) == section
+            page.locator("#refReset").click()
+            button.click()
+            settle(page)
+            assert image(scan) == baseline and image(model) == overview
+
+        # Pick a rendered aortic contour from its actual mesh colour, in CSS pixels.
+        pos = scan.evaluate("""c => {
+            const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+            for(let i=0;i<d.length;i+=4){
+                if(d[i]===173 && d[i+1]===65 && d[i+2]===67){
+                    return {x:((i/4)%c.width+.5)*c.clientWidth/c.width,
+                            y:(Math.floor(i/4/c.width)+.5)*c.clientHeight/c.height};
+                }
+            }
+        }""")
+        assert pos, "Expected the default duodenal plane to intersect the aorta"
+        scan.click(position=pos)
+        expect(status).to_contain_text("腹主动脉")
+        page.get_by_label("动脉", exact=True).uncheck()
+        expect(legend.get_by_role("button", name="腹主动脉", exact=True)).to_have_count(0)
+        expect(status).to_be_empty()
+        for checkbox in page.locator("#refGroups input").all():
+            checkbox.uncheck()
+        expect(status).to_contain_text("没有可见轮廓")
+        expect(legend.get_by_role("button")).to_have_count(0)
+        station.select_option("")
+        expect(legend).to_be_hidden()
+        for checkbox in page.locator("#refGroups input").all():
+            checkbox.check()
+        station.select_option("celiac")
+        settle(page)
+        previous = set(legend.get_by_role("button").all_text_contents())
+        page.locator("#refTilt").fill("90")
+        settle(page)
+        assert set(legend.get_by_role("button").all_text_contents()) != previous
+        page.locator("#refPoseReset").click()
+        settle(page)
+        assert set(legend.get_by_role("button").all_text_contents()) == previous
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not errors, errors
+        browser.close()
+
+
+if __name__ == "__main__":
+    with local_atlas() as local:
+        verify(sys.argv[1] if len(sys.argv) > 1 else local)
+    print("Passed all three station landmarks, contour picking, paired highlights and visibility changes.")
