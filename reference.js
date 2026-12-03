@@ -33,7 +33,7 @@
    celiac:{origin:[54,1161,60],target:[7,1161,15],note:'经胃寻找腹腔干与腹主动脉的起始关系。'},
    duodenum:{origin:[-52,1116,15],target:[-7,1116,17],note:'从十二指肠一侧观察胰头、下腔静脉和腹主动脉。'}
  };
- const aperture=el('refAperture'),depthMm=80;
+ const aperture=el('refAperture'),depthControl=el('refDepth'),format=el('refFormat');
  function scanPose(){
    const station=stationSettings[stationSelect?.value];
    if(!station)return null;
@@ -49,7 +49,7 @@
    const lateral=[cos,0,-sin],depth=[sin*forward,up,cos*forward];
    const normal=[-sin*up,forward,-cos*up];
    return {
-     origin,note:station.note,halfAngle,
+     origin,note:station.note,halfAngle,depthMm:depthControl?.valueAsNumber ?? 80,
      sinHalf:Math.sin(halfAngle),cosHalf:fullAngle===180?0:Math.cos(halfAngle),
      fromPlane:(u,d)=>origin.map((v,i)=>v+u*lateral[i]+d*depth[i]),
      coordinates:([x,y,z])=>{
@@ -63,7 +63,7 @@
  function fanPoints(pose){
    return Array.from({length:33},(_,i)=>{
      const angle=pose.halfAngle*(2*i/32-1);
-     return pose.fromPlane(depthMm*Math.sin(angle),depthMm*Math.cos(angle));
+     return pose.fromPlane(pose.depthMm*Math.sin(angle),pose.depthMm*Math.cos(angle));
    });
  }
  function paintFan(pose,project,scale){
@@ -80,7 +80,7 @@
    ctx.strokeStyle='#fff';ctx.lineWidth=1.5/scale;ctx.stroke();
  }
  // Clip a plane-intersection segment to the finite sector (coordinates in mm).
- function clipToSector(a,b,{sinHalf,cosHalf}){
+ function clipToSector(a,b,{sinHalf,cosHalf,depthMm}){
    let lo=0,hi=1;
    const dx=b[0]-a[0],dy=b[1]-a[1];
    for(const side of [-1,1]){
@@ -103,10 +103,57 @@
    return [a[0]+lo*dx,a[1]+lo*dy,a[0]+hi*dx,a[1]+hi*dy];
  }
 
- const px=3.2,sectionTop=24;
+ function sectionLayout({halfAngle,depthMm}){
+   const top=24,left=48,right=scan.width-24,bottom=scan.height-24;
+   const height=bottom-top,center=scan.width/2;
+   const rect=format?.value==='rect';
+   function point(angle,r){
+     const pixels=r/depthMm*height;
+     if(rect)return [left+(right-left)*(angle/halfAngle+1)/2,top+pixels];
+     return [center+pixels*Math.sin(angle),top+pixels*Math.cos(angle)];
+   }
+   const outline=new Path2D();
+   if(rect)outline.rect(left,top,right-left,height);
+   else {
+     outline.moveTo(center,top);
+     outline.arc(center,top,height,Math.PI/2-halfAngle,Math.PI/2+halfAngle);
+     outline.closePath();
+   }
+   return {rect,top,left,right,bottom,height,center,point,outline};
+ }
+
+ // A straight intersection in millimetres can be curved in angle/depth space.
+ function appendSectionSegment(path,[ax,ay,bx,by],layout){
+   let angleA=Math.atan2(ax,ay),angleB=Math.atan2(bx,by);
+   const ra=Math.hypot(ax,ay),rb=Math.hypot(bx,by);
+   if(ra<1e-8)angleA=angleB;
+   if(rb<1e-8)angleB=angleA;
+   const a=layout.point(angleA,ra),b=layout.point(angleB,rb);
+   path.moveTo(...a);
+   if(layout.rect){
+     const dx=bx-ax,dy=by-ay;
+     // A segment through the probe has two bearings at zero depth.
+     if(ax*bx+ay*by<0 && Math.abs(ax*by-ay*bx)<1e-8*Math.hypot(dx,dy)){
+       path.lineTo(a[0],layout.top);
+       path.moveTo(b[0],layout.top);
+     } else {
+       function subdivide(t0,t1,p0,p1,level){
+         const t=(t0+t1)/2,x=ax+t*dx,y=ay+t*dy;
+         const mid=layout.point(Math.atan2(x,y),Math.hypot(x,y));
+         const error=Math.hypot(mid[0]-(p0[0]+p1[0])/2,mid[1]-(p0[1]+p1[1])/2);
+         if(error<=0.35 || level===12)return;
+         subdivide(t0,t,p0,mid,level+1);
+         path.lineTo(...mid);
+         subdivide(t,t1,mid,p1,level+1);
+       }
+       subdivide(0,1,a,b,0);
+     }
+   }
+   path.lineTo(...b);
+ }
  let contours=new Map(),marked='',repaintSection=false;
  const legend=el('contourLegend');
- function buildContours(visible,pose){
+ function buildContours(visible,pose,layout){
    const result=new Map();
    for(const part of visible){
      const vertices=part.v.map(pose.coordinates);
@@ -126,9 +173,7 @@
          entry={path:new Path2D(),color:part.color};
          result.set(part.zh,entry);
        }
-       const [ax,ay,bx,by]=segment,x0=scan.width/2;
-       entry.path.moveTo(x0+ax*px,sectionTop+ay*px);
-       entry.path.lineTo(x0+bx*px,sectionTop+by*px);
+       appendSectionSegment(entry.path,segment,layout);
      }
    }
    return result;
@@ -191,38 +236,63 @@
      aperture.disabled=!pose;
      el('refApertureValue').textContent=aperture.value+'°';
    }
+   if(depthControl){
+     depthControl.disabled=!pose;
+     el('refDepthValue').textContent=depthControl.value+' mm';
+   }
+   if(format)format.disabled=!pose;
    el('refTurn').disabled=!pose;
    el('refTilt').disabled=!pose;
    el('refPoseReset').disabled=!pose;
    el('refTurnValue').textContent=el('refTurn').value+'°';
    el('refTiltValue').textContent=el('refTilt').value+'°';
    el('refStationNote').textContent=pose?pose.note:'';
+   const layout=pose?sectionLayout(pose):null;
    if(sectionDirty){
-     contours=pose?buildContours(visible,pose):new Map();
+     contours=pose?buildContours(visible,pose,layout):new Map();
      if(!contours.has(marked))marked='';
    }
    syncLegend(pose);
    if(!pose)return;
-   const {halfAngle}=pose;
-   const brush=scan.getContext('2d'),x0=scan.width/2,y0=sectionTop;
-   function fan(radius){
-     brush.beginPath();
-     brush.moveTo(x0,y0);
-     brush.arc(x0,y0,radius,Math.PI/2-halfAngle,Math.PI/2+halfAngle);
-     brush.closePath();
-   }
+   const {halfAngle,depthMm}=pose;
+   const brush=scan.getContext('2d');
    brush.fillStyle='#172e34';brush.fillRect(0,0,scan.width,scan.height);
-   const radius=depthMm*px;
-   fan(radius);
-   brush.save();brush.clip();
-   brush.fillStyle='#172a28';brush.fillRect(0,0,scan.width,scan.height);
-   for(const depth of [20,40,60,80]){
-     brush.beginPath();
-     brush.arc(x0,y0,depth*px,Math.PI/2-halfAngle,Math.PI/2+halfAngle);
-     brush.strokeStyle='#526864';brush.lineWidth=1;brush.stroke();
-     brush.fillStyle='#b5c8c2';brush.font='12px sans-serif';
-     brush.fillText(depth+' mm',x0+8,y0+depth*px-4);
+   brush.fillStyle='#172a28';brush.fill(layout.outline);
+   brush.save();
+   brush.font=layout.rect?'17px sans-serif':'14px sans-serif';
+   brush.fillStyle='#c0d1ce';
+   brush.strokeStyle='#526864';
+   brush.lineWidth=1;
+   if(layout.rect){
+     brush.textAlign='center';
+     for(const angle of [-halfAngle,0,halfAngle]){
+       const [x]=layout.point(angle,0);
+       const degrees=Math.round(angle*180/Math.PI*2)/2;
+       brush.fillText(degrees+'°',x,layout.top-6);
+     }
+     brush.textAlign='right';
+     brush.fillText('mm',layout.left-7,scan.height-5);
    }
+   const tickStep=[5,10,20,40].find(step=>depthMm<=step*5) ?? 40;
+   const ticks=[];
+   for(let d=tickStep;d<depthMm;d+=tickStep){
+     if((depthMm-d)/depthMm*layout.height>=16)ticks.push(d);
+   }
+   ticks.push(depthMm);
+   if(layout.rect)ticks.unshift(0);
+   for(const d of ticks){
+     const y=layout.point(0,d)[1];
+     brush.beginPath();
+     if(layout.rect){
+       brush.moveTo(layout.left,y);brush.lineTo(layout.right,y);
+       brush.fillText(String(d),layout.left-7,y+5);
+     } else {
+       brush.arc(layout.center,layout.top,y-layout.top,Math.PI/2-halfAngle,Math.PI/2+halfAngle);
+       brush.fillText(d+' mm',layout.center+8,y-4);
+     }
+     brush.stroke();
+   }
+   brush.clip(layout.outline);
    for(const [name,{path,color}] of contours){
      if(name===marked)continue;
      brush.strokeStyle=color;brush.lineWidth=1.8;brush.stroke(path);
@@ -233,7 +303,7 @@
      brush.strokeStyle=color;brush.lineWidth=2.5;brush.stroke(path);
    }
    brush.restore();
-   fan(radius);brush.strokeStyle='#b5c8c2';brush.lineWidth=1;brush.stroke();
+   brush.strokeStyle='#b5c8c2';brush.lineWidth=1;brush.stroke(layout.outline);
  }
  if(stationSelect){
    const resetFan=()=>{
@@ -244,9 +314,12 @@
    stationSelect.onchange=()=>{marked='';resetFan()};
    el('refPoseReset').onclick=()=>{
      if(aperture)aperture.value=aperture.defaultValue;
+     if(depthControl)depthControl.value=depthControl.defaultValue;
      resetFan();
    };
    if(aperture)aperture.oninput=updateSection;
+   if(depthControl)depthControl.oninput=updateSection;
+   if(format)format.onchange=updateSection;
    el('refTilt').oninput=updateSection;
    el('refTurn').oninput=updateSection;
  }

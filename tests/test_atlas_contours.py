@@ -49,6 +49,31 @@ def verify(url):
         aperture = page.get_by_label("扇面开角", exact=True)
         expect(aperture).to_have_value("180")
         settle(page)
+        depth = page.get_by_label("成像深度", exact=True)
+        layout = page.get_by_role("combobox", name="显示方式", exact=True)
+        expect(depth).to_have_value("80")
+        expect(layout).to_have_value("rect")
+        rectangle, model_at_80 = image(scan), image(model)
+        names_at_80 = set(legend.get_by_role("button").all_text_contents())
+        depth.fill("20")
+        settle(page)
+        expect(page.locator("#refDepthValue")).to_have_text("20 mm")
+        assert set(legend.get_by_role("button").all_text_contents()) < names_at_80
+        assert image(scan) != rectangle and image(model) != model_at_80
+        depth.fill("160")
+        settle(page)
+        assert names_at_80 <= set(legend.get_by_role("button").all_text_contents())
+        station.select_option("gastric")
+        expect(depth).to_have_value("160")
+        station.select_option("celiac")
+        page.locator("#refPoseReset").click()
+        settle(page)
+        expect(depth).to_have_value("80")
+        assert image(scan) == rectangle
+        layout.select_option("fan")
+        settle(page)
+        assert image(scan) != rectangle and image(model) == model_at_80
+        assert set(legend.get_by_role("button").all_text_contents()) == names_at_80
         wide_section, wide_model = image(scan), image(model)
         wide_names = set(legend.get_by_role("button").all_text_contents())
         # Samples near both lateral edges should be inside a semicircle.
@@ -70,6 +95,8 @@ def verify(url):
         expect(aperture).to_have_value("60")
         station.select_option("")
         expect(aperture).to_be_disabled()
+        expect(depth).to_be_disabled()
+        expect(layout).to_be_disabled()
         station.select_option("celiac")
         aperture.fill("179")
         aperture.press("ArrowRight")
@@ -102,18 +129,23 @@ def verify(url):
             assert image(scan) == baseline and image(model) == overview
 
         # Pick a rendered aortic contour from its actual mesh colour, in CSS pixels.
-        pos = scan.evaluate("""c => {
-            const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
-            for(let i=0;i<d.length;i+=4){
-                if(d[i]===173 && d[i+1]===65 && d[i+2]===67){
-                    return {x:((i/4)%c.width+.5)*c.clientWidth/c.width,
-                            y:(Math.floor(i/4/c.width)+.5)*c.clientHeight/c.height};
+        for mode in ("fan", "rect"):
+            layout.select_option(mode)
+            settle(page)
+            pos = scan.evaluate("""c => {
+                const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+                for(let i=0;i<d.length;i+=4){
+                    if(d[i]===173 && d[i+1]===65 && d[i+2]===67){
+                        return {x:((i/4)%c.width+.5)*c.clientWidth/c.width,
+                                y:(Math.floor(i/4/c.width)+.5)*c.clientHeight/c.height};
+                    }
                 }
-            }
-        }""")
-        assert pos, "Expected the default duodenal plane to intersect the aorta"
-        scan.click(position=pos)
-        expect(status).to_contain_text("腹主动脉")
+            }""")
+            assert pos, "Expected the default duodenal plane to intersect the aorta"
+            scan.click(position=pos)
+            expect(status).to_contain_text("腹主动脉")
+            legend.get_by_role("button", name="腹主动脉", exact=True).click()
+            expect(status).to_be_empty()
         page.get_by_label("动脉", exact=True).uncheck()
         expect(legend.get_by_role("button", name="腹主动脉", exact=True)).to_have_count(0)
         expect(status).to_be_empty()
