@@ -128,7 +128,9 @@ def verify(url):
             settle(page)
             assert image(scan) == baseline and image(model) == overview
 
-        # Pick a rendered aortic contour from its actual mesh colour, in CSS pixels.
+        # At the default gastric pose the aorta lies entirely on the image's left.
+        station.select_option("gastric")
+        # Pick the corrected contour from its actual mesh colour, in CSS pixels.
         for mode in ("fan", "rect"):
             layout.select_option(mode)
             settle(page)
@@ -141,7 +143,8 @@ def verify(url):
                     }
                 }
             }""")
-            assert pos, "Expected the default duodenal plane to intersect the aorta"
+            assert pos, "Expected the default gastric plane to intersect the aorta"
+            assert pos["x"] < scan.evaluate("c => c.clientWidth / 2"), mode
             scan.click(position=pos)
             expect(status).to_contain_text("腹主动脉")
             legend.get_by_role("button", name="腹主动脉", exact=True).click()
