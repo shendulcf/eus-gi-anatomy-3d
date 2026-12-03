@@ -28,20 +28,36 @@
    frame=requestAnimationFrame(()=>{frame=0;draw()});
  }
  const stationSelect=el('refStation'), scan=el('refSection');
+ const stomach=parts.find(p=>p.id==='FJ2564'),duodenum=parts.find(p=>p.id==='FJ2573');
+ // Resting contacts lie on their target-facing wall. Heading stays fixed when sliding the contact.
  const stationSettings={
-   gastric:{origin:[44,1150,68],target:[38,1150,20],note:'经胃观察胰体和胰周血管。'},
-   celiac:{origin:[54,1161,60],target:[7,1161,15],note:'经胃寻找腹腔干与腹主动脉的起始关系。'},
-   duodenum:{origin:[-52,1116,15],target:[-7,1116,17],note:'从十二指肠一侧观察胰头、下腔静脉和腹主动脉。'}
+   gastric:{wall:stomach,origin:[39.108395,1150,28.867168],heading:[-6,-48],note:'经胃观察胰体和胰周血管。'},
+   celiac:{wall:stomach,origin:[29.171728,1161,36.228249],heading:[-47,-45],note:'经胃寻找腹腔干与腹主动脉的起始关系。'},
+   duodenum:{wall:duodenum,origin:[-42.482128,1116,15.423017],heading:[45,2],note:'从十二指肠一侧观察胰头、下腔静脉和腹主动脉。'}
  };
+ const place=el('refPlace'),positionReset=el('refPositionReset');
+ let placing=false,manualOrigin=null,wallView=null;
+ function setPlacing(active){
+   placing=active;
+   drag=null;
+   wallView=null;
+   canvas.dataset.placing=String(active);
+   if(place){
+     place.setAttribute('aria-pressed',String(active));
+     place.textContent=active?'完成定位':'在壁面上选点';
+     el('refPlaceHelp').hidden=!active;
+   }
+ }
  const aperture=el('refAperture'),depthControl=el('refDepth'),format=el('refFormat');
  function scanPose(){
    const station=stationSettings[stationSelect?.value];
    if(!station)return null;
-   const {origin,target}=station;
+   const {wall,heading}=station;
+   const origin=manualOrigin||station.origin;
    const fullAngle=aperture?.valueAsNumber ?? 100;
    const halfAngle=fullAngle*Math.PI/360;
    const rotation=Number(el('refTurn').value)*Math.PI/180;
-   const angle=Math.atan2(target[0]-origin[0],target[2]-origin[2])+rotation;
+   const angle=Math.atan2(heading[0],heading[1])+rotation;
    const sin=Math.sin(angle),cos=Math.cos(angle);
    const tilt=Number(el('refTilt').value)*Math.PI/180;
    const up=Math.sin(tilt),forward=Math.cos(tilt);
@@ -49,7 +65,7 @@
    const lateral=[cos,0,-sin],depth=[sin*forward,up,cos*forward];
    const normal=[-sin*up,forward,-cos*up];
    return {
-     origin,note:station.note,halfAngle,depthMm:depthControl?.valueAsNumber ?? 80,
+     origin,wall,note:station.note,halfAngle,depthMm:depthControl?.valueAsNumber ?? 80,
      sinHalf:Math.sin(halfAngle),cosHalf:fullAngle===180?0:Math.cos(halfAngle),
      fromPlane:(u,d)=>origin.map((v,i)=>v+u*lateral[i]+d*depth[i]),
      coordinates:([x,y,z])=>{
@@ -202,8 +218,8 @@
      button.setAttribute('aria-pressed',String(marked===name));
    }
    el('contourHint').hidden=!contours.size;
-   el('modelCaption').textContent=marked?'透视定位 · '+marked:'拖动模型可旋转';
-   el('locateModel').hidden=!marked;
+   el('modelCaption').textContent=placing?'点选或拖动壁面设置探头位置':marked?'透视定位 · '+marked:'拖动模型可旋转';
+   el('locateModel').hidden=!marked||placing;
    const message=marked?'已定位'+marked+'，再次点选可取消。':
      contours.size||!pose?'':'当前扇面内没有可见轮廓。可调整角度或打开解剖图层。';
    if(el('contourStatus').textContent!==message)el('contourStatus').textContent=message;
@@ -230,6 +246,12 @@
  function drawSection(visible,pose){
    if(!scan)return;
    el('refSlicePanel').hidden=!pose;
+   if(place){
+     place.disabled=!pose;
+     positionReset.disabled=!pose;
+     const coords=pose?.origin.map((v,i)=>'XYZ'[i]+' '+v.toFixed(2)).join('  ');
+     el('refPositionValue').textContent=pose?pose.wall.zh+'壁 · '+coords+' mm':'';
+   }
    const overview=el('refOverview');
    if(overview)overview.hidden=!!pose;
    if(aperture){
@@ -311,7 +333,17 @@
      el('refTilt').value=0;
      updateSection();
    };
-   stationSelect.onchange=()=>{marked='';resetFan()};
+   stationSelect.onchange=()=>{
+     marked='';manualOrigin=null;setPlacing(false);resetFan();
+   };
+   if(place){
+     place.onclick=()=>{
+       setPlacing(!placing);
+       if(placing)canvas.focus({preventScroll:true});
+       updateSection();
+     };
+     positionReset.onclick=()=>{manualOrigin=null;updateSection()};
+   }
    el('refPoseReset').onclick=()=>{
      if(aperture)aperture.value=aperture.defaultValue;
      if(depthControl)depthControl.value=depthControl.defaultValue;
@@ -354,13 +386,16 @@
    function expandBounds([u,v]){
      xmin=Math.min(xmin,u);xmax=Math.max(xmax,u);ymin=Math.min(ymin,v);ymax=Math.max(ymax,v);
    }
-   if(pose){fit(pose.origin);fanPoints(pose).forEach(fit)}
-   for(const part of visible){
+   if(pose&&!placing){fit(pose.origin);fanPoints(pose).forEach(fit)}
+   const renderParts=placing?[pose.wall]:visible;
+   let projectedWall;
+   for(const part of renderParts){
      const points=part.v.map(project);
      points.forEach(expandBounds);
+     if(placing)projectedWall=points;
      const rgb=part.color.match(/[a-f0-9]{2}/g).map(n=>parseInt(n,16));
-     const bucket=marked&&part.zh===marked?overlay:faces;
-     const dim=!!marked&&part.zh!==marked;
+     const bucket=!placing&&marked&&part.zh===marked?overlay:faces;
+     const dim=!placing&&!!marked&&part.zh!==marked;
      const base=dim?[204,217,217]:rgb;
      for(const indices of part.f){
        const [a,b,c]=indices.map(i=>points[i]);
@@ -375,7 +410,18 @@
    const byDepth=(a,b)=>a.depth-b.depth;
    faces.sort(byDepth);
    overlay.sort(byDepth);
+   if(placing){
+     // Reserve room for the beam at either edge of the wall; moving its origin then leaves the camera still.
+     const [u,v]=project(pose.origin);
+     const offsets=fanPoints(pose).map(project);
+     const dx=offsets.map(p=>p[0]-u),dy=offsets.map(p=>p[1]-v);
+     xmin+=Math.min(0,...dx);xmax+=Math.max(0,...dx);
+     ymin+=Math.min(0,...dy);ymax+=Math.max(0,...dy);
+   }
    const scale=Math.min(645/Math.max(1,xmax-xmin),455/Math.max(1,ymax-ymin));
+   if(placing){
+     wallView={mesh:pose.wall,points:projectedWall,cx:(xmin+xmax)/2,cy:(ymin+ymax)/2,scale,project};
+   }
    ctx.save();ctx.translate(350,260);ctx.scale(scale,-scale);ctx.translate(-(xmin+xmax)/2,-(ymin+ymax)/2);
    ctx.lineWidth=.45/scale;ctx.lineJoin='round';
    for(const {a,b,c,color} of faces.concat(overlay)){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();ctx.fillStyle=color;ctx.strokeStyle=color;ctx.fill();ctx.stroke()}
@@ -397,9 +443,94 @@
    focus.onchange();
  }
  slider.oninput=()=>{yaw=Number(slider.value);refresh()};
- canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
- canvas.onpointermove=e=>{if(!drag)return;yaw=((yaw+(e.clientX-drag[0])*.6+540)%360)-180;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];slider.value=Math.round(yaw);refresh()};
- canvas.onpointercancel=canvas.onpointerup=()=>{drag=null};
+ // Orthographic barycentric weights interpolate both depth and anatomical millimetres.
+ function wallHit(u,v,nearDepth=null){
+   let best=null,score=-Infinity;
+   const {mesh,points}=wallView;
+   for(const [i,j,k] of mesh.f){
+     const a=points[i],b=points[j],c=points[k];
+     const bu=b[0]-a[0],bv=b[1]-a[1],cu=c[0]-a[0],cv=c[1]-a[1];
+     const det=bu*cv-bv*cu;
+     if(Math.abs(det)<1e-9)continue;
+     const t=((u-a[0])*cv-(v-a[1])*cu)/det;
+     const w=(bu*(v-a[1])-bv*(u-a[0]))/det;
+     if(t<0||w<0||t+w>1)continue;
+     const depth=a[2]+t*(b[2]-a[2])+w*(c[2]-a[2]);
+     const priority=nearDepth===null?depth:-Math.abs(depth-nearDepth);
+     if(priority<=score)continue;
+     score=priority;
+     best=mesh.v[i].map((n,axis)=>n+t*(mesh.v[j][axis]-n)+w*(mesh.v[k][axis]-n));
+   }
+   return best;
+ }
+ function pointerUV(e){
+   const rect=canvas.getBoundingClientRect();
+   const x=(e.clientX-rect.left)*canvas.width/rect.width;
+   const y=(e.clientY-rect.top)*canvas.height/rect.height;
+   return [wallView.cx+(x-canvas.width/2)/wallView.scale,wallView.cy-(y-canvas.height/2)/wallView.scale];
+ }
+ function slideOnWall(u,v,stayOnSheet=false){
+   const origin=manualOrigin||stationSettings[stationSelect.value].origin;
+   let [x,y,z]=wallView.project(origin);
+   const steps=Math.max(1,Math.ceil(Math.hypot(u-x,v-y)/2));
+   const dx=(u-x)/steps,dy=(v-y)/steps;
+   for(let i=0;i<steps;i++){
+     x+=dx;y+=dy;
+     const hit=wallHit(x,y,stayOnSheet?z:null);
+     if(!hit)break;
+     const depth=wallView.project(hit)[2];
+     // Stop at silhouettes or a distant fold; a new click can place the probe there explicitly.
+     if(Math.abs(depth-z)>8)break;
+     manualOrigin=hit;z=depth;
+   }
+   updateSection();
+ }
+ canvas.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   let markerOffset=null;
+   if(placing){
+     if(!wallView)return;
+     const [u,v]=pointerUV(e);
+     const current=manualOrigin||stationSettings[stationSelect.value].origin;
+     const [x,y]=wallView.project(current);
+     const pixelScale=wallView.scale*canvas.getBoundingClientRect().width/canvas.width;
+     if(Math.hypot(u-x,v-y)*pixelScale<=8){
+       // The marker may currently be behind the near wall. Grabbing it preserves its side.
+       markerOffset=[x-u,y-v];
+     } else {
+       const hit=wallHit(u,v);
+       if(!hit)return;
+       manualOrigin=hit;updateSection();
+     }
+   }
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,markerOffset};
+   canvas.setPointerCapture(e.pointerId);
+ };
+ canvas.onpointermove=e=>{
+   if(!drag||e.pointerId!==drag.id)return;
+   if(placing){
+     if(!wallView)return;
+     const [u,v]=pointerUV(e);
+     if(drag.markerOffset)slideOnWall(u+drag.markerOffset[0],v+drag.markerOffset[1],true);
+     else slideOnWall(u,v);
+     return;
+   }
+   yaw=((yaw+(e.clientX-drag.x)*.6+540)%360)-180;
+   pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag.y)*.01));
+   drag.x=e.clientX;drag.y=e.clientY;slider.value=Math.round(yaw);refresh();
+ };
+ canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{
+   if(drag?.id===e.pointerId)drag=null;
+ };
+ canvas.onkeydown=e=>{
+   if(!placing||!wallView)return;
+   if(e.key==='Escape'){place.click();place.focus();return}
+   const step={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowDown:[0,-2],ArrowUp:[0,2]}[e.key];
+   if(!step)return;
+   e.preventDefault();
+   const [u,v]=wallView.project(manualOrigin||stationSettings[stationSelect.value].origin);
+   slideOnWall(u+step[0],v+step[1],true);
+ };
  el('refReset').onclick=()=>{yaw=20;pitch=-.12;slider.value=yaw;refresh()};
  refresh();
 })();

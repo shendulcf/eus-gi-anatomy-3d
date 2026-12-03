@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123d42">
   <title>EUS 上腹部标准解剖图谱</title>
-  <link rel="stylesheet" href="./atlas.css?v=35">
+  <link rel="stylesheet" href="./atlas.css?v=41">
 </head>
 <body>
   <header class="mast">
@@ -33,7 +33,16 @@
     <div class="workspace" id="refAtlas">
       <section class="model panel" id="modelView">
         <div class="panel-head"><h2>三维解剖</h2><span id="modelCaption">拖动模型可旋转</span></div>
-        <div class="stage"><canvas width="700" height="520" id="refCanvas" aria-label="可旋转的上腹部标准解剖模型"></canvas></div>
+        <div class="stage"><canvas width="700" height="520" id="refCanvas" tabindex="0" aria-label="三维解剖模型与探头贴壁位置" aria-describedby="refPlaceHelp"></canvas></div>
+        <div class="wall-position">
+          <div class="wall-actions">
+            <strong>探头接触点</strong>
+            <button id="refPlace" type="button" aria-pressed="false" aria-controls="refCanvas">在壁面上选点</button>
+            <button id="refPositionReset" type="button">复位位置</button>
+          </div>
+          <p id="refPositionValue"></p>
+          <p id="refPlaceHelp" hidden>点按或拖动当前可见的壁面。用「观察视角」转到另一侧，或聚焦模型后用方向键微调。</p>
+        </div>
         <div class="camera">
           <label for="refYaw">观察视角</label>
           <input type="range" id="refYaw" min="-180" max="180" value="20" aria-label="模型水平旋转角度">
@@ -99,6 +108,6 @@
     <p>BodyParts3D © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     <p>网格选自 <a href="https://github.com/ashemag/human-atlas">human-atlas</a>，保留 FMA 与 FJ 标识。<a href="https://github.com/shendulcf/eus-gi-anatomy-3d/blob/main/ATTRIBUTION.md">署名与处理说明</a></p>
   </footer>
-  <script src="./reference.js?v=40" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
+  <script src="./reference.js?v=41" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
 </body>
 </html>
