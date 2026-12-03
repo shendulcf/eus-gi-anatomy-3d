@@ -125,8 +125,9 @@
    const rect=format?.value==='rect';
    function point(angle,r){
      const pixels=r/depthMm*height;
-     if(rect)return [left+(right-left)*(angle/halfAngle+1)/2,top+pixels];
-     return [center+pixels*Math.sin(angle),top+pixels*Math.cos(angle)];
+     // Positive beam bearings appear on the left of the EUS image.
+     if(rect)return [left+(right-left)*(1-angle/halfAngle)/2,top+pixels];
+     return [center-pixels*Math.sin(angle),top+pixels*Math.cos(angle)];
    }
    const outline=new Path2D();
    if(rect)outline.rect(left,top,right-left,height);
