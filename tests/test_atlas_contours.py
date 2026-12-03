@@ -46,6 +46,39 @@ def verify(url):
         scan = page.locator("#refSection")
         model = page.locator("#refCanvas")
         status = page.locator("#contourStatus")
+        aperture = page.get_by_label("扇面开角", exact=True)
+        expect(aperture).to_have_value("180")
+        settle(page)
+        wide_section, wide_model = image(scan), image(model)
+        wide_names = set(legend.get_by_role("button").all_text_contents())
+        # Samples near both lateral edges should be inside a semicircle.
+        def lateral_edges():
+            return scan.evaluate("""c => [145,415].map(x=>{
+                const ctx=c.getContext('2d');
+                const pixel=(x,y)=>ctx.getImageData(x,y,1,1).data.slice(0,3).join();
+                return pixel(x,36)!==pixel(0,0);
+            })""")
+        assert lateral_edges() == [True, True]
+        aperture.fill("60")
+        settle(page)
+        assert lateral_edges() == [False, False]
+        assert image(scan) != wide_section and image(model) != wide_model
+        assert set(legend.get_by_role("button").all_text_contents()) < wide_names
+        expect(page.locator("#refTurn")).to_have_value("0")
+        expect(page.locator("#refTilt")).to_have_value("0")
+        station.select_option("gastric")
+        expect(aperture).to_have_value("60")
+        station.select_option("")
+        expect(aperture).to_be_disabled()
+        station.select_option("celiac")
+        aperture.fill("179")
+        aperture.press("ArrowRight")
+        expect(page.locator("#refApertureValue")).to_have_text("180°")
+        aperture.fill("100")
+        page.locator("#refPoseReset").click()
+        settle(page)
+        assert image(scan) == wide_section and image(model) == wide_model
+
         for key, target in [("celiac", "腹腔干"), ("gastric", "胰腺"), ("duodenum", "下腔静脉")]:
             station.select_option(key)
             settle(page)

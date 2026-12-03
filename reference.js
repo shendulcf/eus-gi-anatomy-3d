@@ -33,11 +33,13 @@
    celiac:{origin:[54,1161,60],target:[7,1161,15],note:'经胃寻找腹腔干与腹主动脉的起始关系。'},
    duodenum:{origin:[-52,1116,15],target:[-7,1116,17],note:'从十二指肠一侧观察胰头、下腔静脉和腹主动脉。'}
  };
- const halfAngle=Math.PI*50/180, depthMm=80;
+ const aperture=el('refAperture'),depthMm=80;
  function scanPose(){
    const station=stationSettings[stationSelect?.value];
    if(!station)return null;
    const {origin,target}=station;
+   const fullAngle=aperture?.valueAsNumber ?? 100;
+   const halfAngle=fullAngle*Math.PI/360;
    const rotation=Number(el('refTurn').value)*Math.PI/180;
    const angle=Math.atan2(target[0]-origin[0],target[2]-origin[2])+rotation;
    const sin=Math.sin(angle),cos=Math.cos(angle);
@@ -47,7 +49,8 @@
    const lateral=[cos,0,-sin],depth=[sin*forward,up,cos*forward];
    const normal=[-sin*up,forward,-cos*up];
    return {
-     origin,note:station.note,
+     origin,note:station.note,halfAngle,
+     sinHalf:Math.sin(halfAngle),cosHalf:fullAngle===180?0:Math.cos(halfAngle),
      fromPlane:(u,d)=>origin.map((v,i)=>v+u*lateral[i]+d*depth[i]),
      coordinates:([x,y,z])=>{
        x-=origin[0];y-=origin[1];z-=origin[2];
@@ -59,7 +62,7 @@
  }
  function fanPoints(pose){
    return Array.from({length:33},(_,i)=>{
-     const angle=halfAngle*(2*i/32-1);
+     const angle=pose.halfAngle*(2*i/32-1);
      return pose.fromPlane(depthMm*Math.sin(angle),depthMm*Math.cos(angle));
    });
  }
@@ -77,12 +80,13 @@
    ctx.strokeStyle='#fff';ctx.lineWidth=1.5/scale;ctx.stroke();
  }
  // Clip a plane-intersection segment to the finite sector (coordinates in mm).
- const fanSlope=Math.tan(halfAngle);
- function clipToSector(a,b){
+ function clipToSector(a,b,{sinHalf,cosHalf}){
    let lo=0,hi=1;
    const dx=b[0]-a[0],dy=b[1]-a[1];
    for(const side of [-1,1]){
-     const start=fanSlope*a[1]+side*a[0],end=fanSlope*b[1]+side*b[0];
+     // At 180 degrees both inward edge normals point along the depth axis.
+     const start=sinHalf*a[1]+side*cosHalf*a[0];
+     const end=sinHalf*b[1]+side*cosHalf*b[0];
      if(start<0&&end<0)return null;
      if(start<0)lo=Math.max(lo,start/(start-end));
      if(end<0)hi=Math.min(hi,start/(start-end));
@@ -115,7 +119,7 @@
          intersections.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);
        }
        if(intersections.length!==2)continue;
-       const segment=clipToSector(...intersections);
+       const segment=clipToSector(intersections[0],intersections[1],pose);
        if(!segment)continue;
        let entry=result.get(part.zh);
        if(!entry){
@@ -183,6 +187,10 @@
    el('refSlicePanel').hidden=!pose;
    const overview=el('refOverview');
    if(overview)overview.hidden=!!pose;
+   if(aperture){
+     aperture.disabled=!pose;
+     el('refApertureValue').textContent=aperture.value+'°';
+   }
    el('refTurn').disabled=!pose;
    el('refTilt').disabled=!pose;
    el('refPoseReset').disabled=!pose;
@@ -195,6 +203,7 @@
    }
    syncLegend(pose);
    if(!pose)return;
+   const {halfAngle}=pose;
    const brush=scan.getContext('2d'),x0=scan.width/2,y0=sectionTop;
    function fan(radius){
      brush.beginPath();
@@ -233,7 +242,11 @@
      updateSection();
    };
    stationSelect.onchange=()=>{marked='';resetFan()};
-   el('refPoseReset').onclick=resetFan;
+   el('refPoseReset').onclick=()=>{
+     if(aperture)aperture.value=aperture.defaultValue;
+     resetFan();
+   };
+   if(aperture)aperture.oninput=updateSection;
    el('refTilt').oninput=updateSection;
    el('refTurn').oninput=updateSection;
  }

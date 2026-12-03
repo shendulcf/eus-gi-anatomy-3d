@@ -48,6 +48,10 @@
         <div class="probe">
           <p id="refStationNote" role="status"></p>
           <div class="setting">
+            <label for="refAperture">扇面开角</label><output id="refApertureValue" for="refAperture">180°</output>
+            <input type="range" id="refAperture" min="60" max="180" step="1" value="180">
+          </div>
+          <div class="setting">
             <label for="refTurn">水平转向</label><output id="refTurnValue" for="refTurn">0°</output>
             <input type="range" id="refTurn" min="-180" max="180" value="0">
           </div>
@@ -83,6 +87,6 @@
     <p>BodyParts3D © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     <p>网格选自 <a href="https://github.com/ashemag/human-atlas">human-atlas</a>，保留 FMA 与 FJ 标识。<a href="https://github.com/shendulcf/eus-gi-anatomy-3d/blob/main/ATTRIBUTION.md">署名与处理说明</a></p>
   </footer>
-  <script src="./reference.js?v=38" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
+  <script src="./reference.js?v=39" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
 </body>
 </html>
