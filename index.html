@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123d42">
   <title>EUS 上腹部标准解剖图谱</title>
-  <link rel="stylesheet" href="./atlas.css?v=41">
+  <link rel="stylesheet" href="./atlas.css?v=43">
 </head>
 <body>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href="#atlas"><span class="fan-mark" aria-hidden="true"></span>EUS Atlas</a>
+      <a class="brand" href="#atlas"><span class="fan-mark" aria-hidden="true"></span><span>EUS <b>Atlas</b></span></a>
       <nav aria-label="项目导航">
         <a href="#downloads">模型下载</a>
         <a href="https://github.com/shendulcf/eus-gi-anatomy-3d#readme">项目说明 ↗</a>
@@ -29,6 +29,9 @@
         </select>
       </label>
     </div>
+    <nav class="view-links" aria-label="工作区快捷导航">
+      <a href="#modelView">三维解剖</a><a href="#scanView">解剖截面</a><a href="#layerView">解剖图层</a>
+    </nav>
     <noscript>请启用 JavaScript 以使用交互图谱，或在页底下载模型。</noscript>
     <div class="workspace" id="refAtlas">
       <section class="model panel" id="modelView">
@@ -46,10 +49,11 @@
         <div class="camera">
           <label for="refYaw">观察视角</label>
           <input type="range" id="refYaw" min="-180" max="180" value="20" aria-label="模型水平旋转角度">
+          <output id="refYawValue" for="refYaw" aria-live="off">20°</output>
           <button id="refReset" type="button">复位视角</button>
         </div>
       </section>
-      <section class="scan panel">
+      <section class="scan panel" id="scanView">
         <div class="panel-head">
           <h2>解剖截面</h2>
           <label>显示方式
@@ -64,21 +68,27 @@
         <p id="refOverview" hidden>选择一个扫查站点，即可查看对应的扇面截面。</p>
         <div class="probe">
           <p id="refStationNote" role="status"></p>
-          <div class="setting">
-            <label for="refDepth">成像深度</label><output id="refDepthValue" for="refDepth">80 mm</output>
-            <input type="range" id="refDepth" min="20" max="160" step="5" value="80">
-          </div>
-          <div class="setting">
-            <label for="refAperture">扇面开角</label><output id="refApertureValue" for="refAperture">180°</output>
-            <input type="range" id="refAperture" min="60" max="180" step="1" value="180">
-          </div>
-          <div class="setting">
-            <label for="refTurn">水平转向</label><output id="refTurnValue" for="refTurn">0°</output>
-            <input type="range" id="refTurn" min="-180" max="180" value="0">
-          </div>
-          <div class="setting">
-            <label for="refTilt">上下倾斜</label><output id="refTiltValue" for="refTilt">0°</output>
-            <input type="range" id="refTilt" min="-90" max="90" value="0">
+          <div class="parameter-grid">
+            <div class="setting">
+              <label for="refDepth">成像深度</label><output id="refDepthValue" for="refDepth">80 mm</output>
+              <input type="range" id="refDepth" min="20" max="160" step="5" value="80">
+              <span class="endpoints" aria-hidden="true"><span>20</span><span>160 mm</span></span>
+            </div>
+            <div class="setting">
+              <label for="refAperture">扇面开角</label><output id="refApertureValue" for="refAperture">180°</output>
+              <input type="range" id="refAperture" min="60" max="180" step="1" value="180">
+              <span class="endpoints" aria-hidden="true"><span>60°</span><span>180°</span></span>
+            </div>
+            <div class="setting">
+              <label for="refTurn">水平转向</label><output id="refTurnValue" for="refTurn">0°</output>
+              <input type="range" id="refTurn" min="-180" max="180" value="0">
+              <span class="endpoints" aria-hidden="true"><span>−180°</span><span>+180°</span></span>
+            </div>
+            <div class="setting">
+              <label for="refTilt">上下倾斜</label><output id="refTiltValue" for="refTilt">0°</output>
+              <input type="range" id="refTilt" min="-90" max="90" value="0">
+              <span class="endpoints" aria-hidden="true"><span>−90°</span><span>+90°</span></span>
+            </div>
           </div>
           <button id="refPoseReset" type="button">复位扇面</button>
         </div>
@@ -90,7 +100,7 @@
           <a id="locateModel" href="#modelView" hidden>查看三维定位 ↑</a>
         </div>
       </section>
-      <section class="layers panel">
+      <section class="layers panel" id="layerView">
         <div class="layer-top"><h2>解剖图层</h2><label>观察结构 <select id="refFocus"><option value="">组合全貌</option></select></label></div>
         <fieldset id="refGroups"><legend>显示系统</legend></fieldset>
         <p id="refInfo" aria-live="polite">正在载入参考网格…</p>
@@ -108,6 +118,6 @@
     <p>BodyParts3D © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     <p>网格选自 <a href="https://github.com/ashemag/human-atlas">human-atlas</a>，保留 FMA 与 FJ 标识。<a href="https://github.com/shendulcf/eus-gi-anatomy-3d/blob/main/ATTRIBUTION.md">署名与处理说明</a></p>
   </footer>
-  <script src="./reference.js?v=42" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
+  <script src="./reference.js?v=43" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
 </body>
 </html>

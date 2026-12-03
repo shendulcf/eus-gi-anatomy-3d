@@ -356,13 +356,22 @@
    el('refTilt').oninput=updateSection;
    el('refTurn').oninput=updateSection;
  }
+ function syncRangeFill(input){
+   const fraction=(input.valueAsNumber-Number(input.min))/(Number(input.max)-Number(input.min));
+   input.style.setProperty('--fill',(fraction*100)+'%');
+ }
  function draw(){
+   syncRangeFill(slider);
+   el('refYawValue').value=slider.value+'°';
    const picked=focus.value;
    const visible=parts.filter(p=>picked?matchesFocus(p):checkboxes.get(p.group).checked);
    if(canvas.closest('.stage'))ctx.clearRect(0,0,canvas.width,canvas.height);
    else {ctx.fillStyle='#edf2eb';ctx.fillRect(0,0,canvas.width,canvas.height)}
    const pose=scanPose();
    if(sectionDirty||repaintSection){
+     for(const input of [depthControl,aperture,el('refTurn'),el('refTilt')]){
+       if(input)syncRangeFill(input);
+     }
      drawSection(visible,pose);
      repaintSection=false;
    }
