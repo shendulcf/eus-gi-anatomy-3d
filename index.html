@@ -41,12 +41,24 @@
         </div>
       </section>
       <section class="scan panel">
-        <div class="panel-head"><h2>扇面解剖截面</h2><span>几何交线</span></div>
+        <div class="panel-head">
+          <h2>解剖截面</h2>
+          <label>显示方式
+            <select id="refFormat">
+              <option value="rect" selected>矩形展开</option>
+              <option value="fan">扇形</option>
+            </select>
+          </label>
+        </div>
         <div id="refSlicePanel"><canvas width="560" height="304" id="refSection" aria-label="探头扇面与可见解剖结构的交线，深度单位毫米"></canvas>
         </div>
         <p id="refOverview" hidden>选择一个扫查站点，即可查看对应的扇面截面。</p>
         <div class="probe">
           <p id="refStationNote" role="status"></p>
+          <div class="setting">
+            <label for="refDepth">成像深度</label><output id="refDepthValue" for="refDepth">80 mm</output>
+            <input type="range" id="refDepth" min="20" max="160" step="5" value="80">
+          </div>
           <div class="setting">
             <label for="refAperture">扇面开角</label><output id="refApertureValue" for="refAperture">180°</output>
             <input type="range" id="refAperture" min="60" max="180" step="1" value="180">
@@ -87,6 +99,6 @@
     <p>BodyParts3D © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     <p>网格选自 <a href="https://github.com/ashemag/human-atlas">human-atlas</a>，保留 FMA 与 FJ 标识。<a href="https://github.com/shendulcf/eus-gi-anatomy-3d/blob/main/ATTRIBUTION.md">署名与处理说明</a></p>
   </footer>
-  <script src="./reference.js?v=39" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
+  <script src="./reference.js?v=40" onerror="document.getElementById('refInfo').textContent='网格载入失败。请刷新页面，或下载下方模型。'"></script>
 </body>
 </html>
